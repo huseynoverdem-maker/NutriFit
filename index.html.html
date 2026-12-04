@@ -3534,7 +3534,8 @@ html.dark .mobile-nav-btn.ft-active{color:rgb(var(--emerald-400))!important}
 
   /* ---------- 1) Telefon alt menyu: aktiv tab rəngi ---------- */
   function markMobile(id) {
-    document.querySelectorAll('.mobile-nav-btn').forEach(b => {
+    document.querySelectorAll('.
+    -nav-btn').forEach(b => {
       const m = /switchTab\('(\w+)'\)/.exec(b.getAttribute('onclick') || '');
       b.classList.toggle('ft-active', !!m && m[1] === id);
     });
@@ -4227,7 +4228,6 @@ html.dark .mobile-nav-btn.ft-active{color:rgb(var(--emerald-400))!important}
   };
 })();
 </script>
-    <!-- ======= NutriFit: Məqsəd proqnozu kartı. Bunu index.html-də axırıncı </body> teqindən ƏVVƏL yapışdır ======= -->
 <!-- ======= NutriFit: Məqsəd proqnozu kartı. Bunu index.html-də axırıncı </body> teqindən ƏVVƏL yapışdır ======= -->
 <script>
 (function () {
@@ -4355,5 +4355,577 @@ html.dark .mobile-nav-btn.ft-active{color:rgb(var(--emerald-400))!important}
   try { if (appState.currentUser) renderGoalForecast(); } catch (e) {}
 })();
 </script>
+<!-- ======= NutriFit REDESIGN v2: bunu index.html-də ƏN SON </body> teqindən ƏVVƏL yapışdır ======= -->
+<style>
+/* ---------- Yeni palitra (VIP toxunulmaz) ---------- */
+html:not(.vip-theme){
+--emerald-50:245 243 255;--emerald-100:237 233 254;--emerald-200:221 214 254;--emerald-300:196 181 253;--emerald-400:167 139 250;--emerald-500:139 92 246;--emerald-600:124 58 237;--emerald-700:109 40 217;--emerald-800:91 33 182;--emerald-900:76 29 149;
+--teal-50:236 254 255;--teal-100:207 250 254;--teal-300:103 232 249;--teal-400:34 211 238;--teal-500:6 182 212;--teal-600:8 145 178;--teal-700:14 116 144;--teal-900:22 78 99;
+--slate-50:246 247 252;--slate-100:238 240 249;--slate-200:222 226 242;--slate-300:196 203 226;--slate-400:100 112 138;--slate-500:80 92 118;--slate-600:62 73 98;--slate-700:46 55 80;--slate-800:30 36 62;--slate-900:17 20 40;--slate-950:8 9 20}
+html:not(.vip-theme).dark{--slate-300:203 210 232;--slate-400:165 174 202;--slate-500:138 148 180;--slate-600:104 114 150;--slate-700:48 53 86;--slate-800:27 30 54;--slate-900:16 18 36}
+/* ---------- Oxunaqlıq ---------- */
+.text-xs{font-size:.8125rem!important}.text-\[10px\]{font-size:11px!important}.text-\[11px\]{font-size:12px!important}.text-\[9px\]{font-size:10.5px!important}
+main{background:transparent!important}
+main>.tab-content{max-width:1180px;margin-left:auto;margin-right:auto;width:100%}
+html:not(.vip-theme) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 420px at 8% -5%,rgba(139,92,246,.20),transparent),radial-gradient(520px 420px at 100% 100%,rgba(6,182,212,.16),transparent);animation:nfOrb 16s ease-in-out infinite alternate}
+@keyframes nfOrb{to{transform:translate3d(-24px,18px,0) scale(1.06)}}
+@keyframes nfUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes nfShift{0%{background-position:0 50%}100%{background-position:100% 50%}}
+@keyframes nfPulse{0%,100%{box-shadow:0 10px 28px rgba(124,58,237,.45),0 0 0 0 rgba(139,92,246,.45)}50%{box-shadow:0 10px 28px rgba(124,58,237,.45),0 0 0 12px rgba(139,92,246,0)}}
+@keyframes nfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes nfPop{from{opacity:0;transform:translateY(-50%) scale(.8)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes nfDash{from{stroke-dasharray:20 251}to{stroke-dasharray:170 251}}
+.tab-content:not(.hidden)>*{animation:nfUp .5s cubic-bezier(.2,.8,.2,1) both}
+.tab-content:not(.hidden)>*:nth-child(2){animation-delay:.07s}.tab-content:not(.hidden)>*:nth-child(3){animation-delay:.14s}.tab-content:not(.hidden)>*:nth-child(4){animation-delay:.21s}
+#tab-dashboard>div:first-child{background-size:220% 220%;animation:nfUp .5s both,nfShift 10s ease infinite alternate}
+main .rounded-3xl{transition:transform .25s,box-shadow .25s}
+main .rounded-3xl:hover{box-shadow:0 14px 40px -14px rgba(99,60,200,.28)}
+button{transition:transform .15s,background-color .2s,opacity .2s}button:active{transform:scale(.96)}
+.nav-btn:hover{transform:translateX(3px)}
+header{backdrop-filter:blur(14px)}
+/* ---------- Köhnə bölmələri gizlət ---------- */
+#nav-scanner,#nav-feedback,#mnav-feedback,#tab-feedback,#tab-scanner,.mobile-nav-btn[onclick*="scanner"]{display:none!important}
+#tab-fridge>:not(#calc-root){display:none!important}
+#vip-fab{right:auto;left:16px}
+/* ---------- Giriş: top bar + promo ---------- */
+#auth-top{position:fixed;top:14px;right:14px;z-index:6;display:flex;gap:8px;align-items:center}
+#auth-top button,#auth-top select{height:36px;padding:0 14px;border-radius:12px;font-size:12px;font-weight:700;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.85);color:#1e2440;backdrop-filter:blur(8px);cursor:pointer;outline:none}
+html.dark #auth-top button,html.dark #auth-top select{background:rgba(27,30,54,.85);color:#e6e9f7}
+#auth-top button:hover{border-color:rgb(139,92,246)}
+#auth-promo{background:linear-gradient(150deg,#5b21b6,#312e81 55%,#0e7490)!important;color:#fff}
+#auth-promo .np-orb{position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(70px);opacity:.35;animation:nfOrb 9s ease-in-out infinite alternate}
+.np-orb.a{background:#a78bfa;top:-90px;left:-90px}.np-orb.b{background:#22d3ee;bottom:-100px;right:-80px}
+.np-logo{position:absolute;top:26px;left:30px;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.np-logo i{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.np-copy{position:relative;text-align:center;max-width:520px}
+.np-copy h2{font-size:clamp(2rem,3.4vw,3.1rem);font-weight:800;line-height:1.15}
+.np-copy h2 span{background:linear-gradient(90deg,#67e8f9,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.np-copy p{margin-top:12px;font-size:14px;opacity:.85}
+.np-stage{position:relative;height:250px;width:360px;max-width:100%;margin-top:34px}
+.np-card{position:absolute;padding:12px 16px;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(12px);font-size:13px;font-weight:700;animation:nfFloat 5s ease-in-out infinite}
+.np-card.c1{left:50%;top:0;margin-left:-80px;width:160px;padding:14px}
+.np-card.c2{left:0;top:130px;animation-delay:-1.5s}.np-card.c3{right:0;top:150px;animation-delay:-3s}.np-card.c4{left:90px;bottom:-8px;animation-delay:-2s}
+.np-ring{display:flex;align-items:center;gap:10px}.np-ring svg{width:70px;transform:rotate(-90deg)}
+.np-ring circle{fill:none;stroke:rgba(255,255,255,.22);stroke-width:10}.np-ring .v{stroke:#67e8f9;stroke-linecap:round;animation:nfDash 3s ease-in-out infinite alternate}
+.np-ring b{display:block;font-size:20px}.np-ring small{font-size:10px;opacity:.8}
+/* ---------- Modal ---------- */
+.nf-ov{position:fixed;inset:0;z-index:500;background:rgba(8,9,20,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.nf-mod{position:relative;width:min(460px,100%);max-height:90vh;overflow:auto;background:#fff;color:#1e2440;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;animation:nfUp .35s both}
+html.dark .nf-mod{background:rgb(var(--slate-900));color:#e6e9f7}
+.nf-mod h3{font-size:18px;font-weight:800;padding-right:28px}.nf-mod p{font-size:13px;opacity:.8}
+.nf-x{position:absolute;top:14px;right:16px;font-size:16px;opacity:.6;background:none;border:0;cursor:pointer;color:inherit}
+.nf-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nf-feats div{padding:12px;border-radius:16px;background:rgb(var(--emerald-50));display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600}
+html.dark .nf-feats div{background:rgba(139,92,246,.14)}
+.nf-feats i{color:rgb(var(--emerald-600));font-size:18px}
+.nf-mod input,.nf-mod textarea,.nf-mod select,.nf-fb-body textarea,.nf-fb-body select,.nf-search input{width:100%;padding:11px 13px;border-radius:14px;font-size:13px;border:1px solid rgb(var(--slate-200));background:rgb(var(--slate-50));color:inherit;outline:none}
+html.dark .nf-mod input,html.dark .nf-mod textarea,html.dark .nf-fb-body textarea,html.dark .nf-fb-body select,html.dark .nf-search input{background:rgb(var(--slate-800));border-color:rgb(var(--slate-700));color:#e6e9f7}
+.nf-mod input:focus,.nf-mod textarea:focus,.nf-fb-body textarea:focus,.nf-search input:focus{border-color:rgb(var(--emerald-500));box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.nf-btn{padding:12px 18px;border-radius:14px;font-size:13px;font-weight:800;color:#fff;border:0;cursor:pointer;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-600)));box-shadow:0 8px 20px -8px rgba(124,58,237,.6)}
+.nf-btn:disabled{opacity:.45;cursor:not-allowed}
+.nf-btn.ghost{background:rgb(var(--slate-100));color:rgb(var(--slate-600));box-shadow:none}
+html.dark .nf-btn.ghost{background:rgb(var(--slate-800));color:rgb(var(--slate-300))}
+.bad{color:#e11d48;font-size:12px;font-weight:700}
+/* ---------- Üzən AI + Feedback ---------- */
+#nf-dock{display:none}body.nf-in #nf-dock{display:block}
+.nf-fabs{position:fixed;right:18px;bottom:20px;z-index:120;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.nf-aiwrap{position:relative}
+#nf-ai-fab{width:58px;height:58px;border-radius:20px;font-size:24px;color:#fff;border:0;cursor:pointer;background:linear-gradient(135deg,rgb(var(--emerald-500)),rgb(var(--teal-500)));animation:nfPulse 2.6s infinite}
+#nf-fb-fab{width:42px;height:42px;border-radius:50%;font-size:17px;cursor:pointer;color:rgb(var(--emerald-600));background:#fff;border:1px solid rgb(var(--slate-200));box-shadow:0 6px 18px rgba(0,0,0,.15)}
+html.dark #nf-fb-fab{background:rgb(var(--slate-800));border-color:rgb(var(--slate-700));color:rgb(var(--emerald-300))}
+#nf-bubble{position:absolute;right:70px;top:50%;transform:translateY(-50%);width:max-content;max-width:min(230px,58vw);padding:10px 14px;border-radius:16px;font-size:12.5px;font-weight:700;line-height:1.35;background:#fff;color:#1e2440;box-shadow:0 10px 28px rgba(0,0,0,.18);border:1px solid rgb(var(--emerald-200));animation:nfPop .5s 1s both;cursor:pointer}
+#nf-bubble::after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;width:12px;height:12px;background:#fff;border-right:1px solid rgb(var(--emerald-200));border-top:1px solid rgb(var(--emerald-200));transform:rotate(45deg)}
+html.dark #nf-bubble,html.dark #nf-bubble::after{background:rgb(var(--slate-800));color:#e6e9f7}
+body.nf-ai-open #nf-bubble{display:none}
+.nf-pop{position:fixed;right:18px;bottom:140px;z-index:130;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 170px));display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#fff;color:#1e2440;border:1px solid rgb(var(--slate-200));box-shadow:0 30px 80px -20px rgba(40,20,100,.45);opacity:0;transform:translateY(20px) scale(.96);pointer-events:none;transition:.28s cubic-bezier(.2,.8,.2,1)}
+html.dark .nf-pop{background:rgb(var(--slate-900));color:#e6e9f7;border-color:rgb(var(--slate-700))}
+.nf-pop.open{opacity:1;transform:none;pointer-events:auto}.nf-pop.nf-small{height:auto}
+.nf-pop-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-600)))}
+.nf-pop-head button{background:none;border:0;color:#fff;cursor:pointer;font-size:15px}
+#nf-ai-body{flex:1;min-height:0;display:flex;flex-direction:column}
+#nf-ai-body>div{flex:1;min-height:0;height:auto!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.nf-fb-body{display:flex;flex-direction:column;gap:10px;padding:16px}.nf-fb-body p{font-size:12px;opacity:.75}
+@media(max-width:1023px){.nf-fabs{bottom:84px}.nf-pop{left:8px;right:8px;width:auto;bottom:74px;height:calc(100dvh - 150px)}.nf-pop.nf-small{height:auto}}
+/* ---------- Kalori kalkulyatoru ---------- */
+.nf-calc-head h2{font-size:26px;font-weight:800;background:linear-gradient(90deg,rgb(var(--emerald-600)),rgb(var(--teal-500)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nf-calc-head p{font-size:13px;color:rgb(var(--slate-500));margin:4px 0 16px}
+.nf-calc-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.nf-calc-grid{grid-template-columns:1fr}}
+.nf-panel{background:#fff;color:#1e2440;border:1px solid rgb(var(--slate-200));border-radius:24px;padding:18px}
+html.dark .nf-panel{background:rgb(var(--slate-900));color:#e6e9f7;border-color:rgb(var(--slate-800))}
+.nf-plate{position:sticky;top:12px}.nf-plate h3{font-size:15px;font-weight:800;margin-bottom:10px}
+.nf-search{position:relative}.nf-search i{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5;font-size:13px}.nf-search input{padding-left:36px}
+.nf-chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+.nf-chips button{white-space:nowrap;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;border:0;cursor:pointer;background:rgb(var(--slate-100));color:rgb(var(--slate-600))}
+html.dark .nf-chips button{background:rgb(var(--slate-800));color:rgb(var(--slate-300))}
+.nf-chips button.on{background:rgb(var(--emerald-600));color:#fff}
+.nf-ing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:520px;overflow-y:auto;padding:2px}
+.nf-ing{position:relative;text-align:left;padding:12px;border-radius:16px;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:inherit;background:rgb(var(--slate-50));border:1px solid rgb(var(--slate-200))}
+html.dark .nf-ing{background:rgb(var(--slate-800));border-color:rgb(var(--slate-700))}
+.nf-ing:hover{transform:translateY(-3px);border-color:rgb(var(--emerald-400))}
+.nf-ing b{font-size:13px;padding-right:18px}.nf-ing small{font-size:11.5px;opacity:.75}.nf-ing em{font-style:normal;font-size:11px;font-weight:700;color:rgb(var(--emerald-600))}
+html.dark .nf-ing em{color:rgb(var(--emerald-300))}
+.nf-ing>i{position:absolute;top:12px;right:12px;font-size:11px;opacity:.5}
+.nf-ing.on{background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-600)));color:#fff;border-color:transparent}
+.nf-ing.on em,html.dark .nf-ing.on em{color:#fff}.nf-ing.on>i{opacity:1}
+.nf-pr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgb(var(--slate-200))}
+html.dark .nf-pr{border-color:rgb(var(--slate-800))}
+.nf-pr b{font-size:13px;display:block}.nf-pr small{font-size:11.5px;opacity:.7}
+.nf-step{display:flex;align-items:center;gap:4px}.nf-step button{width:28px;height:28px;border-radius:9px;border:0;cursor:pointer;font-weight:800;background:rgb(var(--slate-100));color:inherit}
+html.dark .nf-step button{background:rgb(var(--slate-800))}
+.nf-step button.rm{color:#e11d48;background:none}
+.nf-step input{width:58px;padding:5px;text-align:center;border-radius:9px;font-size:13px;font-weight:700;border:1px solid rgb(var(--slate-200));background:transparent;color:inherit}
+.nf-step span{font-size:11px;opacity:.7;min-width:18px}
+.nf-empty{font-size:12.5px;opacity:.65;padding:18px 0;text-align:center}
+.nf-big{font-size:34px;font-weight:800;line-height:1;margin-top:14px}.nf-big small{font-size:13px;font-weight:700;opacity:.7}
+.nf-bar{height:8px;border-radius:99px;background:rgb(var(--slate-100));overflow:hidden;margin:8px 0 12px}html.dark .nf-bar{background:rgb(var(--slate-800))}
+.nf-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,rgb(var(--emerald-500)),rgb(var(--teal-500)));transition:width .5s}
+.nf-mac{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.nf-mac div{padding:9px;border-radius:14px;text-align:center;font-weight:800;font-size:14px;background:rgb(var(--slate-50))}html.dark .nf-mac div{background:rgb(var(--slate-800))}
+.nf-mac small{display:block;font-size:10.5px;font-weight:700;opacity:.65}
+.nf-row{display:flex;gap:8px}.nf-row .nf-btn{flex:1}
+</style>
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lang = () => appState.lang || 'AZ';
+const FI = ['fa-robot', 'fa-calculator', 'fa-fire-flame-curved', 'fa-dumbbell', 'fa-chart-column', 'fa-users'];
+const D = {
+AZ: { about: 'Haqqında', contact: 'Əlaqə', aboutT: 'NutriFit nədir?', aboutP: 'NutriFit qidalanmanı, kalorini və məşqini bir yerdə izləməyə kömək edən ağıllı həyat tərzi platformasıdır.',
+ f: ['AI foto analiz: yemək şəklindən kalori və zülal', '100+ ərzaqla kalori kalkulyatoru', 'BMR/TDEE, hədəf proqnozu və streak', 'Əhvala və məkana görə fərdi məşq', 'Həftəlik icmal və PDF hesabat', 'Community və cihazlararası sinxron'],
+ contactT: 'Bizimlə əlaqə', contactP: 'Sualın və ya təklifin var? Yaz, mesaj birbaşa komandaya çatsın.', nm: 'Adın', em: 'E-poçtun', ms: 'Mesajın', send: 'Göndər', ok: 'Mesaj göndərildi. Təşəkkürlər!', fail: 'Göndərmək alınmadı. Yenidən cəhd edin.', short: 'Mesaj çox qısadır.',
+ bubble: 'Yeməyini göndər, kalorini hesablayım! 🍽️', fbT: '💬 Geri dönüş', fbP: 'Təklif, xəta və ya fikrini yaz.', fbPh: 'Fikrini yaz…', idea: '💡 Təklif', bug: '🐞 Xəta', praise: '👍 Təşəkkür', fbOk: 'Geri dönüş göndərildi!',
+ calcT: 'Kalori Kalkulyatoru', calcS: 'Ərzaqları seç, miqdarı yaz — kalori və makrolar dərhal hesablanır.', search: 'Ərzaq axtar…', plate: '🍽️ Boşqabın', empty: 'Hələ ərzaq seçilməyib. Soldakı kartlara toxun.', addLog: 'Gündəliyə əlavə et', clear: 'Təmizlə', ofGoal: 'gündəlik hədəfin', g: 'q', pc: 'əd.', kcal: 'kkal', P: 'Zülal', C: 'Karb', F: 'Yağ', navFridge: 'Kalkulyator',
+ pA: 'Qidalanmanı və məşqini', pB: 'bir yerdə', pC: 'izlə.', pP: 'Kalori, makro, AI qida analizi və fərdi məşq planı — hamısı bir hesabda.' },
+EN: { about: 'About', contact: 'Contact', aboutT: 'What is NutriFit?', aboutP: 'NutriFit is a smart lifestyle platform that tracks your nutrition, calories and workouts in one place.',
+ f: ['AI photo analysis: calories and protein from a meal photo', 'Calorie calculator with 100+ foods', 'BMR/TDEE, goal forecast and streaks', 'Workouts by mood and location', 'Weekly summary and PDF report', 'Community and cross-device sync'],
+ contactT: 'Contact us', contactP: 'Have a question or idea? Write to us and it reaches the team directly.', nm: 'Your name', em: 'Your email', ms: 'Your message', send: 'Send', ok: 'Message sent. Thank you!', fail: 'Could not send. Please try again.', short: 'Message is too short.',
+ bubble: 'Send your meal, I will count the calories! 🍽️', fbT: '💬 Feedback', fbP: 'Share an idea, bug or thought.', fbPh: 'Write your feedback…', idea: '💡 Idea', bug: '🐞 Bug', praise: '👍 Praise', fbOk: 'Feedback sent!',
+ calcT: 'Calorie Calculator', calcS: 'Pick foods, set the amount, and calories and macros update instantly.', search: 'Search food…', plate: '🍽️ Your plate', empty: 'No food selected yet. Tap the cards.', addLog: 'Add to daily log', clear: 'Clear', ofGoal: 'of your daily goal', g: 'g', pc: 'pc', kcal: 'kcal', P: 'Protein', C: 'Carbs', F: 'Fat', navFridge: 'Calculator',
+ pA: 'Track nutrition and training', pB: 'in one place', pC: '.', pP: 'Calories, macros, AI food analysis and a personal workout plan — in one account.' },
+RU: { about: 'О нас', contact: 'Контакты', aboutT: 'Что такое NutriFit?', aboutP: 'NutriFit — умная платформа, которая помогает следить за питанием, калориями и тренировками в одном месте.',
+ f: ['ИИ-анализ фото: калории и белок по снимку', 'Калькулятор калорий на 100+ продуктов', 'BMR/TDEE, прогноз цели и стрик', 'Тренировки по настроению и месту', 'Недельный итог и PDF-отчёт', 'Сообщество и синхронизация устройств'],
+ contactT: 'Свяжитесь с нами', contactP: 'Есть вопрос или идея? Напишите, и сообщение дойдёт прямо до команды.', nm: 'Ваше имя', em: 'Ваша почта', ms: 'Сообщение', send: 'Отправить', ok: 'Сообщение отправлено. Спасибо!', fail: 'Не удалось отправить. Повторите.', short: 'Сообщение слишком короткое.',
+ bubble: 'Пришли фото еды — посчитаю калории! 🍽️', fbT: '💬 Обратная связь', fbP: 'Напишите идею, ошибку или мнение.', fbPh: 'Ваш отзыв…', idea: '💡 Идея', bug: '🐞 Ошибка', praise: '👍 Спасибо', fbOk: 'Отзыв отправлен!',
+ calcT: 'Калькулятор Калорий', calcS: 'Выберите продукты, укажите количество — калории и БЖУ считаются сразу.', search: 'Поиск продукта…', plate: '🍽️ Ваша тарелка', empty: 'Пока ничего не выбрано. Нажмите на карточки.', addLog: 'Добавить в дневник', clear: 'Очистить', ofGoal: 'от дневной нормы', g: 'г', pc: 'шт', kcal: 'ккал', P: 'Белок', C: 'Углев.', F: 'Жиры', navFridge: 'Калькулятор',
+ pA: 'Следите за питанием и тренировками', pB: 'в одном месте', pC: '.', pP: 'Калории, БЖУ, ИИ-анализ еды и персональный план тренировок — в одном аккаунте.' }
+};
+const t = k => (D[lang()] || D.AZ)[k];
+['AZ', 'EN', 'RU'].forEach(l => { i18nDict[l].nav_fridge = D[l].navFridge; });
+try { const lt = localStorage.getItem('nutrifit_last_tab'); if (lt === 'scanner' || lt === 'feedback') localStorage.setItem('nutrifit_last_tab', 'dashboard'); } catch (e) {}
+
+/* ---------- Modal ---------- */
+function modal(html) {
+  const o = document.createElement('div'); o.className = 'nf-ov';
+  o.innerHTML = '<div class="nf-mod"><button type="button" class="nf-x" aria-label="close">✕</button>' + html + '</div>';
+  o.addEventListener('mousedown', e => { if (e.target === o || e.target.closest('.nf-x')) o.remove(); });
+  document.body.appendChild(o); return o;
+}
+function openAbout() { modal('<h3>' + t('aboutT') + '</h3><p>' + t('aboutP') + '</p><div class="nf-feats">' + FI.map((ic, i) => '<div><i class="fa-solid ' + ic + '"></i><span>' + t('f')[i] + '</span></div>').join('') + '</div>'); }
+function openContact() {
+  const o = modal('<h3>' + t('contactT') + '</h3><p>' + t('contactP') + '</p><input id="nc-n" placeholder="' + t('nm') + '"><input id="nc-e" type="email" placeholder="' + t('em') + '"><textarea id="nc-m" rows="4" maxlength="2000" placeholder="' + t('ms') + '"></textarea><button type="button" id="nc-go" class="nf-btn">' + t('send') + '</button><div id="nc-s"></div>');
+  $('nc-go').onclick = async () => {
+    const n = $('nc-n').value.trim(), e = $('nc-e').value.trim(), m = $('nc-m').value.trim(), s = $('nc-s'), b = $('nc-go');
+    if (m.length < 5 || e.indexOf('@') < 1) { s.className = 'bad'; s.textContent = t('short'); return; }
+    b.disabled = true;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/huseynoverdem@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: n, email: e, message: m, _replyto: e, _subject: 'NutriFit · Contact', _captcha: 'false' }) });
+      const j = await r.json();
+      if (!r.ok || String(j.success) === 'false') throw 0;
+      o.remove(); showToast(t('ok'), 'success');
+    } catch (x) { s.className = 'bad'; s.textContent = t('fail'); b.disabled = false; }
+  };
+}
+
+/* ---------- Giriş səhifəsi ---------- */
+function buildTop() {
+  const am = $('auth-modal'); if (!am || $('auth-top')) return;
+  const d = document.createElement('div'); d.id = 'auth-top';
+  d.innerHTML = '<button type="button" id="at-about"></button><button type="button" id="at-contact"></button><select id="auth-lang"><option value="AZ">🇦🇿 AZ</option><option value="EN">🇬🇧 EN</option><option value="RU">🇷🇺 RU</option></select>';
+  am.appendChild(d);
+  $('at-about').onclick = openAbout; $('at-contact').onclick = openContact;
+  $('auth-lang').onchange = e => setLanguage(e.target.value);
+}
+function renderPromo() {
+  const p = $('auth-promo'); if (!p) return;
+  p.innerHTML = '<div class="np-orb a"></div><div class="np-orb b"></div><div class="np-logo"><i class="fa-solid fa-seedling"></i>NutriFit</div>' +
+    '<div class="np-copy"><h2>' + t('pA') + '<br><span>' + t('pB') + '</span>' + (t('pC') === '.' ? '.' : ' ' + t('pC')) + '</h2><p>' + t('pP') + '</p></div>' +
+    '<div class="np-stage"><div class="np-card c1"><div class="np-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle class="v" cx="50" cy="50" r="40"/></svg><div><b>1840</b><small>/ 2911 ' + t('kcal') + '</small></div></div></div>' +
+    '<div class="np-card c2">🔥 <b>12</b> streak</div><div class="np-card c3"><i class="fa-solid fa-robot"></i> 620 ' + t('kcal') + ' · 48g</div><div class="np-card c4">💪 + 🥗 100+</div></div>';
+}
+
+/* ---------- Üzən AI + Feedback ---------- */
+function pop(which) {
+  const ai = $('nf-ai-panel'), fb = $('nf-fb-panel');
+  const a = which === 'ai' && !ai.classList.contains('open'), f = which === 'fb' && !fb.classList.contains('open');
+  ai.classList.toggle('open', a); fb.classList.toggle('open', f);
+  document.body.classList.toggle('nf-ai-open', a);
+  if (a) { chatEnsureInit(); setTimeout(chatScrollDown, 280); }
+}
+function buildDock() {
+  if ($('nf-dock')) return;
+  const d = document.createElement('div'); d.id = 'nf-dock';
+  d.innerHTML = '<div id="nf-ai-panel" class="nf-pop"><div class="nf-pop-head"><span><i class="fa-solid fa-robot"></i> NutriFit AI</span><button type="button" data-close>✕</button></div><div id="nf-ai-body"></div></div>' +
+    '<div id="nf-fb-panel" class="nf-pop nf-small"><div class="nf-pop-head"><span id="nf-fb-t"></span><button type="button" data-close>✕</button></div><div class="nf-fb-body"><p id="nf-fb-p"></p><select id="nf-fb-cat"></select><textarea id="nf-fb-msg" rows="4" maxlength="1500"></textarea><button type="button" id="nf-fb-go" class="nf-btn"></button></div></div>' +
+    '<div class="nf-fabs"><div class="nf-aiwrap"><div id="nf-bubble"></div><button type="button" id="nf-ai-fab" aria-label="AI"><i class="fa-solid fa-robot"></i></button></div><button type="button" id="nf-fb-fab" aria-label="Feedback"><i class="fa-regular fa-comment-dots"></i></button></div>';
+  document.body.appendChild(d);
+  const card = $('tab-scanner') && $('tab-scanner').firstElementChild;
+  if (card) $('nf-ai-body').appendChild(card);
+  $('nf-ai-fab').onclick = () => pop('ai'); $('nf-bubble').onclick = () => pop('ai'); $('nf-fb-fab').onclick = () => pop('fb');
+  d.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { $('nf-ai-panel').classList.remove('open'); $('nf-fb-panel').classList.remove('open'); document.body.classList.remove('nf-ai-open'); });
+  $('nf-fb-go').onclick = async () => {
+    const m = $('nf-fb-msg').value.trim(), u = appState.currentUser;
+    if (m.length < 5 || !u) return showToast(t('short'), 'error');
+    $('nf-fb-go').disabled = true;
+    try {
+      await cloudCall('/feedback', { email: u.email.toLowerCase(), token: localStorage.getItem('nutrifit_cloud_token') || '', category: $('nf-fb-cat').value, rating: 0, message: m });
+      $('nf-fb-msg').value = ''; $('nf-fb-panel').classList.remove('open'); showToast(t('fbOk'), 'success');
+    } catch (e) { showToast(t('fail'), 'error'); }
+    $('nf-fb-go').disabled = false;
+  };
+}
+function sync() {
+  const on = !!appState.currentUser && $('auth-modal').classList.contains('hidden');
+  document.body.classList.toggle('nf-in', on);
+  if (!on) { ['nf-ai-panel', 'nf-fb-panel'].forEach(i => $(i) && $(i).classList.remove('open')); document.body.classList.remove('nf-ai-open'); }
+}
+
+/* ---------- Kalori kalkulyatoru (AI resept yoxdur) ---------- */
+const PIECE = ['i10', 'i25', 'i36'], cs = { items: {}, cat: 'all', q: '' }, CATS = ['all', 'meat', 'grain', 'veggie', 'fats', 'other'];
+const nm = it => (it.name[lang()] || it.name.AZ).replace(/\s*\(.*?\)/g, '');
+const dbi = id => ingredientsDatabase.find(x => x.id === id);
+function buildCalc() {
+  const tab = $('tab-fridge'); if (!tab || $('calc-root')) return;
+  const r = document.createElement('div'); r.id = 'calc-root';
+  r.innerHTML = '<div class="nf-calc-head"><h2 id="cc-title"></h2><p id="cc-sub"></p></div><div class="nf-calc-grid"><section class="nf-panel"><div class="nf-search"><i class="fa-solid fa-magnifying-glass"></i><input id="cc-q" type="search" autocomplete="off"></div><div id="cc-cats" class="nf-chips"></div><div id="cc-grid" class="nf-ing-grid"></div></section>' +
+    '<aside class="nf-panel nf-plate"><h3 id="cc-pt"></h3><div id="cc-plate"></div><div id="cc-total"></div><div class="nf-row"><button type="button" id="cc-clear" class="nf-btn ghost"></button><button type="button" id="cc-add" class="nf-btn"></button></div></aside></div>';
+  tab.appendChild(r);
+  $('cc-q').oninput = e => { cs.q = e.target.value; renderGrid(); };
+  $('cc-cats').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { cs.cat = b.dataset.c; renderCats(); renderGrid(); } };
+  $('cc-grid').onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; const id = b.dataset.id; if (id in cs.items) delete cs.items[id]; else cs.items[id] = PIECE.includes(id) ? 1 : 100; renderGrid(); renderPlate(); };
+  $('cc-plate').onclick = e => {
+    const rm = e.target.closest('[data-rm]'), st = e.target.closest('[data-st]');
+    if (rm) delete cs.items[rm.dataset.rm];
+    else if (st) { const id = st.dataset.id, pc = PIECE.includes(id); cs.items[id] = Math.max(pc ? 1 : 5, cs.items[id] + (+st.dataset.st) * (pc ? 1 : 25)); }
+    else return; renderGrid(); renderPlate();
+  };
+  $('cc-plate').onchange = e => { const i = e.target.closest('input[data-id]'); if (!i) return; cs.items[i.dataset.id] = Math.max(0, parseFloat(i.value) || 0) || (PIECE.includes(i.dataset.id) ? 1 : 100); renderPlate(); };
+  $('cc-clear').onclick = () => { cs.items = {}; renderGrid(); renderPlate(); };
+  $('cc-add').onclick = () => {
+    const ids = Object.keys(cs.items); if (!ids.length) return;
+    const T = totals(), names = ids.map(id => nm(dbi(id)));
+    cs.items = {}; addMealToDailyLog(names.slice(0, 3).join(' + ') + (names.length > 3 ? ' +' + (names.length - 3) : ''), Math.round(T.c), T.p, T.cb, T.f); renderCalc();
+  };
+}
+function totals() {
+  let c = 0, p = 0, cb = 0, f = 0;
+  for (const id in cs.items) { const it = dbi(id); if (!it) continue; const k = PIECE.includes(id) ? cs.items[id] : cs.items[id] / 100; c += it.cal * k; p += it.prot * k; cb += it.carb * k; f += it.fat * k; }
+  return { c, p, cb, f };
+}
+function renderCats() { $('cc-cats').innerHTML = CATS.map(c => '<button type="button" data-c="' + c + '" class="' + (cs.cat === c ? 'on' : '') + '">' + esc(i18nDict[lang()]['cat_' + c]) + '</button>').join(''); }
+function renderGrid() {
+  const q = cs.q.toLowerCase();
+  $('cc-grid').innerHTML = ingredientsDatabase.filter(i => (cs.cat === 'all' || i.cat === cs.cat) && nm(i).toLowerCase().includes(q)).map(i => {
+    const on = i.id in cs.items;
+    return '<button type="button" data-id="' + i.id + '" class="nf-ing' + (on ? ' on' : '') + '"><b>' + esc(nm(i)) + '</b><small>' + i.cal + ' ' + t('kcal') + ' · ' + (PIECE.includes(i.id) ? '1 ' + t('pc') : '100' + t('g')) + '</small><em>P ' + i.prot + ' · C ' + i.carb + ' · F ' + i.fat + '</em><i class="fa-solid ' + (on ? 'fa-check' : 'fa-plus') + '"></i></button>';
+  }).join('');
+}
+function renderPlate() {
+  const ids = Object.keys(cs.items);
+  $('cc-plate').innerHTML = ids.length ? ids.map(id => {
+    const it = dbi(id), pc = PIECE.includes(id), a = cs.items[id], k = pc ? a : a / 100;
+    return '<div class="nf-pr"><div><b>' + esc(nm(it)) + '</b><small>' + Math.round(it.cal * k) + ' ' + t('kcal') + '</small></div><div class="nf-step"><button type="button" data-st="-1" data-id="' + id + '">−</button><input type="number" min="0" step="' + (pc ? 1 : 5) + '" value="' + a + '" data-id="' + id + '"><span>' + (pc ? t('pc') : t('g')) + '</span><button type="button" data-st="1" data-id="' + id + '">+</button><button type="button" class="rm" data-rm="' + id + '">✕</button></div></div>';
+  }).join('') : '<p class="nf-empty">' + t('empty') + '</p>';
+  const T = totals(), u = appState.currentUser, pct = u && u.targets ? Math.round(T.c / u.targets.cal * 100) : 0;
+  $('cc-total').innerHTML = '<div class="nf-big">' + Math.round(T.c) + ' <small>' + t('kcal') + '</small></div><div class="nf-bar"><i style="width:' + Math.min(pct, 100) + '%"></i></div>' +
+    (u && u.targets ? '<p style="font-size:12px;opacity:.7;margin:-4px 0 12px">' + pct + '% ' + t('ofGoal') + '</p>' : '') +
+    '<div class="nf-mac"><div>' + T.p.toFixed(1) + 'g<small>' + t('P') + '</small></div><div>' + T.cb.toFixed(1) + 'g<small>' + t('C') + '</small></div><div>' + T.f.toFixed(1) + 'g<small>' + t('F') + '</small></div></div>';
+  $('cc-add').disabled = !ids.length;
+}
+function renderCalc() {
+  if (!$('calc-root')) return;
+  $('cc-title').textContent = t('calcT'); $('cc-sub').textContent = t('calcS'); $('cc-q').placeholder = t('search'); $('cc-pt').textContent = t('plate');
+  $('cc-clear').textContent = t('clear'); $('cc-add').innerHTML = '<i class="fa-solid fa-plus"></i> ' + t('addLog');
+  renderCats(); renderGrid(); renderPlate();
+}
+
+/* ---------- Mətnləri yenilə ---------- */
+function paint() {
+  if ($('at-about')) { $('at-about').textContent = t('about'); $('at-contact').textContent = t('contact'); $('auth-lang').value = lang(); }
+  renderPromo(); renderCalc();
+  if ($('nf-bubble')) {
+    $('nf-bubble').textContent = t('bubble'); $('nf-fb-t').textContent = t('fbT'); $('nf-fb-p').textContent = t('fbP');
+    $('nf-fb-msg').placeholder = t('fbPh'); $('nf-fb-go').textContent = t('send');
+    const s = $('nf-fb-cat'), v = s.value || 'idea';
+    s.innerHTML = ['idea', 'bug', 'praise'].map(k => '<option value="' + k + '">' + t(k) + '</option>').join(''); s.value = v;
+  }
+}
+
+/* ---------- Qoşulmalar ---------- */
+buildTop(); buildDock(); buildCalc();
+renderIngredientGrid = renderCalc;
+const _sl = setLanguage;
+setLanguage = function (l) { _sl(l); try { localStorage.setItem('nutrifit_lang', l); } catch (e) {} const h = $('lang-selector'); if (h) h.value = l; paint(); };
+const _st = switchTab;
+switchTab = function (id) { if (id === 'scanner') { pop('ai'); return; } if (id === 'feedback') id = 'dashboard'; _st(id); };
+new MutationObserver(sync).observe($('auth-modal'), { attributes: true, attributeFilter: ['class'] });
+document.addEventListener('visibilitychange', sync); setInterval(sync, 1500);
+let saved = null; try { saved = localStorage.getItem('nutrifit_lang'); } catch (e) {}
+setLanguage(['AZ', 'EN', 'RU'].includes(saved) ? saved : lang());
+sync();
+})();
+</script>
+<!-- ======= NutriFit v2.2 (köhnə "redesign-2" blokunun YERİNƏ): birinci yamaqdan sonra, son </body> teqindən əvvəl ======= -->
+<meta name="theme-color" content="#7c3aed">
+<style>
+body{-webkit-font-smoothing:antialiased;line-height:1.55}
+::selection{background:rgba(139,92,246,.3)}
+.custom-scrollbar::-webkit-scrollbar-thumb{background:rgba(139,92,246,.45)!important}
+main>.tab-content{max-width:1280px}
+html:not(.vip-theme) body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(rgba(124,58,237,.14) 1px,transparent 1.5px) 0 0/22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%)}
+html:not(.dark):not(.vip-theme) main .bg-white,html:not(.dark):not(.vip-theme) aside.bg-white,html:not(.dark):not(.vip-theme) .nf-panel{background-image:linear-gradient(150deg,#fff 40%,rgb(var(--emerald-50)))}
+html.dark:not(.vip-theme) main .dark\:bg-slate-900,html.dark:not(.vip-theme) .nf-panel{background-image:linear-gradient(150deg,rgba(139,92,246,.14),transparent 60%)}
+main .bg-emerald-600,aside .bg-emerald-600{background-image:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-600)))}
+main .rounded-3xl:not(.absolute){position:relative}
+main .rounded-3xl::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.17),transparent 65%)}
+main .rounded-3xl:hover::before{opacity:1}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,rgb(var(--emerald-500)),rgb(var(--teal-400)),transparent);background-size:200% 100%;animation:nfShift 6s linear infinite}
+#dash-ring-progress{filter:drop-shadow(0 0 7px rgba(139,92,246,.65))}
+#dash-prot-bar,#dash-carb-bar,#dash-fat-bar{position:relative;overflow:hidden}
+#dash-prot-bar::after,#dash-carb-bar::after,#dash-fat-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-100%);animation:nfShine 2.8s infinite}
+@keyframes nfShine{to{transform:translateX(100%)}}
+.animate-flame{filter:drop-shadow(0 0 6px rgba(245,158,11,.7))}
+.nf-bp{position:fixed;z-index:600;pointer-events:none;font-size:20px;animation:nfBurst .95s ease-out forwards}
+@keyframes nfBurst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
+/* yan menyu */
+.nav-btn{padding:9px 12px!important;gap:12px}
+.nav-btn i{width:34px!important;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;background:rgba(139,92,246,.1);flex:none}
+.nav-btn span{flex:1;text-align:left;line-height:1.25;margin-left:0!important}
+.nav-btn[class*="bg-emerald-600"] i,.nav-btn[class*="bg-amber-500"] i{background:rgba(255,255,255,.22)}
+.nav-btn:hover i{transform:rotate(-8deg) scale(1.08)}.nav-btn i{transition:transform .2s}
+.mobile-nav-btn.ft-active{color:rgb(var(--emerald-600))!important;background:rgba(139,92,246,.14);border-radius:12px}
+@media(max-width:1023px){nav.fixed.bottom-0{left:10px;right:10px;bottom:10px;border-radius:22px;border:1px solid rgb(var(--slate-200));box-shadow:0 14px 40px rgba(60,30,140,.25)}}
+#workout-split-grid>div{transition:transform .25s,box-shadow .25s}#workout-split-grid>div:hover{transform:translateY(-4px);box-shadow:0 16px 36px -14px rgba(124,58,237,.35)}
+header .fa-seedling{animation:nfSway 3.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes nfSway{50%{transform:rotate(9deg)}}
+/* promo kartları */
+.np-card{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:translate}
+.np-card.drag{animation-play-state:paused;cursor:grabbing;z-index:9;scale:1.1;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.np-card.st{padding:8px 12px;font-size:28px;border-radius:50%;line-height:1}
+/* həftəlik menyu */
+.nf-mh0{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.nf-mh0 h2{font-size:24px;font-weight:800;background:linear-gradient(90deg,rgb(var(--emerald-600)),rgb(var(--teal-500)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nf-mh0 p{font-size:13px;color:rgb(var(--slate-500));max-width:560px}
+.nf-days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px}
+.nf-days button{flex:1 0 62px;padding:10px 6px;border-radius:16px;border:1px solid rgb(var(--slate-200));cursor:pointer;font-size:12px;font-weight:800;text-transform:capitalize;background:transparent;color:inherit}
+html.dark .nf-days button{border-color:rgb(var(--slate-700))}
+.nf-days button b{display:block;font-size:18px;margin-top:2px}
+.nf-days button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-600)));box-shadow:0 10px 22px -10px rgba(124,58,237,.7);transform:translateY(-3px)}
+.nf-days button.td::after{content:"•";margin-left:3px}
+.nf-meals{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.nf-meal{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:22px;border:1px solid rgb(var(--slate-200));background:rgb(var(--slate-50));transition:transform .25s,box-shadow .25s}
+html.dark .nf-meal{background:rgb(var(--slate-800));border-color:rgb(var(--slate-700))}
+.nf-meal:hover{transform:translateY(-4px);box-shadow:0 16px 36px -16px rgba(124,58,237,.45)}
+.nf-mh{display:flex;align-items:flex-start;gap:10px}.nf-em{font-size:26px;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(139,92,246,.14);flex:none}
+.nf-mh small{font-size:11.5px;font-weight:800;color:rgb(var(--emerald-600))}.nf-mh h4{font-size:14.5px;font-weight:800;line-height:1.3}
+.nf-mh>b{margin-left:auto;font-size:15px;white-space:nowrap}
+.nf-meal p{font-size:12.5px;opacity:.75}.nf-meal details{font-size:12.5px}.nf-meal summary{cursor:pointer;font-weight:800;color:rgb(var(--emerald-600))}
+.nf-meal ul,.nf-meal ol{margin-top:8px;display:flex;flex-direction:column;gap:4px}.nf-meal li{display:flex;justify-content:space-between;gap:8px}
+.nf-meal ol li{display:block}.nf-meal .nf-btn{margin-top:auto}
+.nf-tot{margin-top:14px;text-align:right;font-size:13px;font-weight:800}
+</style>
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const lang = () => appState.lang || 'AZ';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const isVip = em => !!VIP_USERS[(em || '').trim().toLowerCase()];
+
+/* ---------- Köhnə plan/bazar bölməsini sil ---------- */
+['nav-planner', 'tab-planner', 'weekplan-card'].forEach(id => { const e = $(id); if (e) e.remove(); });
+window.renderWeekPlan = function () {};
+['AZ', 'EN', 'RU'].forEach((l, i) => { i18nDict[l].nav_report = ['PDF Hesabat', 'PDF Report', 'PDF Отчёт'][i]; });
+
+/* ---------- Favicon ---------- */
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#g)"/><path d="M32 51V31" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M32 35C20 35 14 29 14 18c12 0 18 6 18 17z" fill="#fff"/><path d="M32 29c0-9 6-15 18-15 0 10-6 16-18 15z" fill="#fff"/></svg>';
+function setFav() {
+  document.querySelectorAll('link[rel~="icon"],link[rel="shortcut icon"]').forEach(l => l.remove());
+  const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/svg+xml'; l.href = 'data:image/svg+xml,' + encodeURIComponent(SVG); document.head.appendChild(l);
+}
+const _avt = applyVipTheme;
+applyVipTheme = function (em) { _avt(em); if (!isVip(em)) setFav(); };
+try { if (!isVip(localStorage.getItem('nutrifit_active_session'))) setFav(); } catch (e) { setFav(); }
+
+/* ---------- Maqnit kimi sürüşdürmə (giriş kartları) ---------- */
+const pr = $('auth-promo'); let lead = null, sx = 0, sy = 0, px = 0, py = 0, raf = 0, rest = [];
+const cards = () => pr ? [...pr.querySelectorAll('.np-card')] : [];
+function stickers() {
+  const st = pr && pr.querySelector('.np-stage'); if (!st || st.querySelector('.st')) return;
+  [['🥑', '4%', '8px'], ['💪', '84%', '70px'], ['🍎', '70%', '190px']].forEach(s => st.insertAdjacentHTML('beforeend', '<div class="np-card st" style="left:' + s[1] + ';top:' + s[2] + ';animation-delay:-' + (Math.random() * 4).toFixed(1) + 's">' + s[0] + '</div>'));
+}
+function loop() {
+  let busy = false; const L = lead, d = Math.hypot(px, py), pull = Math.min(1, d / 160);
+  cards().forEach(c => {
+    if (c._x === undefined) { c._x = c._y = c._vx = c._vy = 0; }
+    let tx = 0, ty = 0, k = .09, damp = .74;
+    if (L) {
+      if (c === L) { c._x = px; c._y = py; c._vx = c._vy = 0; return c.style.setProperty('translate', px + 'px ' + py + 'px'); }
+      const r = c._rank || 1, a = pull * Math.max(.18, .72 - r * .12);
+      tx = (L._hx + px - c._hx) * a; ty = (L._hy + py - c._hy) * a; k = .14; damp = .8;
+    }
+    c._vx = (c._vx + (tx - c._x) * k) * damp; c._vy = (c._vy + (ty - c._y) * k) * damp;
+    c._x += c._vx; c._y += c._vy;
+    if (!L && Math.abs(c._x) < .15 && Math.abs(c._y) < .15 && Math.abs(c._vx) < .05 && Math.abs(c._vy) < .05) { c._x = c._y = 0; c.style.removeProperty('translate'); return; }
+    busy = true; c.style.setProperty('translate', c._x + 'px ' + c._y + 'px');
+  });
+  raf = (L || busy) ? requestAnimationFrame(loop) : 0;
+}
+if (pr) {
+  pr.addEventListener('pointerdown', e => {
+    const c = e.target.closest && e.target.closest('.np-card'); if (!c) return;
+    e.stopPropagation(); e.preventDefault();
+    const all = cards();
+    all.forEach(x => { const r = x.getBoundingClientRect(); x._hx = r.left + r.width / 2 - (x._x || 0); x._hy = r.top + r.height / 2 - (x._y || 0); });
+    all.filter(x => x !== c).sort((a, b) => Math.hypot(a._hx - c._hx, a._hy - c._hy) - Math.hypot(b._hx - c._hx, b._hy - c._hy)).forEach((x, i) => { x._rank = i + 1; });
+    lead = c; sx = e.clientX - (c._x || 0); sy = e.clientY - (c._y || 0); px = c._x || 0; py = c._y || 0;
+    try { c.setPointerCapture(e.pointerId); } catch (x) {}
+    c.classList.add('drag'); if (!raf) raf = requestAnimationFrame(loop);
+  }, true);
+  pr.addEventListener('pointermove', e => { if (!lead) return; e.stopPropagation(); px = e.clientX - sx; py = e.clientY - sy; }, true);
+  const end = e => { if (!lead) return; e.stopPropagation(); lead.classList.remove('drag'); lead = null; px = py = 0; if (!raf) raf = requestAnimationFrame(loop); };
+  pr.addEventListener('pointerup', end, true); pr.addEventListener('pointercancel', end, true);
+}
+
+/* ---------- Həftəlik Menyu (hər həftə yeni) ---------- */
+const PIECE = ['i10', 'i25', 'i36'], LOC = { AZ: 'az', EN: 'en', RU: 'ru' };
+const dbi = id => ingredientsDatabase.find(x => x.id === id);
+const nm = it => (it.name[lang()] || it.name.AZ).replace(/\s*\(.*?\)/g, '');
+const POOL = {
+  b: [['🥣', 'bowl', [['i16', .6], ['i37', 2], ['i25', 1], ['i35', .2]]], ['🍳', 'pan', [['i10', 3], ['i28', .5], ['i23', .6], ['i36', 1]]], ['🧀', 'cold', [['i12', 2], ['i26', 1.5], ['i33', .2], ['i38', .15]]], ['🥞', 'pan', [['i25', 1], ['i10', 2], ['i16', .5], ['i15', .3]]], ['🥑', 'cold', [['i23', .8], ['i32', .6], ['i10', 2]]], ['🥛', 'cold', [['i14', 2.5], ['i16', .5], ['i34', .2], ['i38', .15]]], ['🍄', 'pan', [['i10', 3], ['i31', 1.2], ['i29', 1], ['i36', 1]]], ['🍌', 'cold', [['i23', .8], ['i35', .3], ['i25', 1]]], ['🥗', 'cold', [['i9', 1], ['i10', 2], ['i29', 1.5], ['i30', 1.5], ['i23', .6]]], ['🌾', 'bowl', [['i21', .6], ['i37', 2.5], ['i26', 1], ['i40', .02]]]],
+  l: [['🍗', 'pan', [['i1', 1.8], ['i17', .8], ['i27', 1.5], ['i36', 1]]], ['🥩', 'pan', [['i3', 1.5], ['i20', .8], ['i29', 1.5], ['i36', 1]]], ['🦃', 'pan', [['i5', 1.8], ['i19', .8], ['i30', 1.5], ['i36', 1]]], ['🍲', 'bowl', [['i22', .9], ['i24', 2], ['i23', .8], ['i36', 1]]], ['🍗', 'oven', [['i2', 1.8], ['i21', .8], ['i28', 1.5], ['i36', 1]]], ['🐟', 'oven', [['i6', 1.5], ['i18', .8], ['i27', 1.5], ['i36', 1]]], ['🥩', 'oven', [['i4', 1.6], ['i24', 2.5], ['i27', 1], ['i36', 1]]], ['🥗', 'cold', [['i1', 1.5], ['i32', .6], ['i29', 2], ['i30', 1], ['i36', 1]]], ['🍝', 'pan', [['i9', 1.5], ['i20', .8], ['i29', 1.5], ['i36', 1]]], ['🐟', 'oven', [['i8', 1.6], ['i24', 2.5], ['i28', 1.5], ['i36', 1]]]],
+  d: [['🐟', 'oven', [['i6', 1.6], ['i24', 3], ['i27', 1.5], ['i36', 1]]], ['🐟', 'pan', [['i7', 2], ['i18', .7], ['i28', 1.5], ['i36', 1]]], ['🍗', 'pan', [['i1', 1.5], ['i31', 1.5], ['i27', 1], ['i24', 2], ['i36', 1]]], ['🥩', 'pan', [['i4', 1.5], ['i19', .7], ['i29', 1.5], ['i36', 1]]], ['🍳', 'pan', [['i10', 3], ['i29', 1.5], ['i31', 1], ['i23', .6], ['i36', 1]]], ['🦃', 'oven', [['i5', 1.6], ['i21', .7], ['i27', 1.5], ['i36', 1]]], ['🥗', 'cold', [['i12', 2], ['i29', 2], ['i30', 2], ['i32', .5], ['i23', .6]]], ['🍲', 'bowl', [['i1', 1.4], ['i22', .6], ['i28', 1.5], ['i36', 1]]], ['🐟', 'oven', [['i8', 1.6], ['i27', 2], ['i24', 2], ['i36', 1]]], ['🥩', 'pan', [['i3', 1.4], ['i17', .7], ['i29', 1.5], ['i36', 1]]]]
+};
+const ST = {
+  AZ: { pan: ['Tavanı zeytun yağı ilə qızdırın.', '{a} — 10 dəq. qızardın.', '{b} və {c} əlavə edib 8 dəq. bişirin.', 'Duz-istiotla dadlandırıb isti verin.'], oven: ['Sobanı 190°C-yə qızdırın.', '{a} və {b} — 25 dəq. sobada bişirin.', '{c} əlavə edib 8 dəq. də saxlayın.', 'İsti verin.'], bowl: ['{a} — suda və ya südlə 8-12 dəq. qaynadın.', '{b} əlavə edin.', 'Üzərinə {c} qoyub qarışdırın.'], cold: ['Bütün inqrediyentləri yuyub doğrayın.', '{a}, {b} və {c} — bir qabda qarışdırın.', 'Zeytun yağı və limonla dadlandırın.'] },
+  EN: { pan: ['Heat a pan with olive oil.', '{a} — fry for 10 min.', 'Add {b} and {c}, cook 8 more min.', 'Season and serve hot.'], oven: ['Preheat the oven to 190°C.', '{a} and {b} — bake 25 min.', 'Add {c}, 8 more min.', 'Serve hot.'], bowl: ['{a} — simmer in water or milk 8-12 min.', 'Add {b}.', 'Top with {c} and stir.'], cold: ['Wash and chop everything.', '{a}, {b} and {c} — mix in a bowl.', 'Dress with olive oil and lemon.'] },
+  RU: { pan: ['Разогрейте сковороду с оливковым маслом.', '{a} — обжарьте 10 мин.', 'Добавьте {b} и {c}, готовьте ещё 8 мин.', 'Приправьте и подавайте горячим.'], oven: ['Разогрейте духовку до 190°C.', '{a} и {b} — запекайте 25 мин.', 'Добавьте {c} ещё на 8 мин.', 'Подавайте горячим.'], bowl: ['{a} — варите в воде или молоке 8-12 мин.', 'Добавьте {b}.', 'Сверху {c}, перемешайте.'], cold: ['Помойте и нарежьте всё.', '{a}, {b} и {c} — смешайте в миске.', 'Заправьте оливковым маслом и лимоном.'] }
+};
+const ML = {
+  AZ: { t: 'Həftəlik Menyu', d: 'Hər həftə yenilənən, gündə 3 öyünlük təklif. Porsiyalar gündəlik kalori hədəfinə görə hesablanır.', s: ['🌅 Səhər', '☀️ Nahar', '🌙 Şam'], how: 'Tərkib və hazırlanma', add: 'Gündəliyə əlavə et', tot: 'Gün cəmi', re: 'Başqa variant', k: 'kkal', g: 'q', nav: ['Həftəlik Menyu', 'Menyu'] },
+  EN: { t: 'Weekly Menu', d: 'Refreshed every week, 3 meals a day. Portions follow your daily calorie target.', s: ['🌅 Breakfast', '☀️ Lunch', '🌙 Dinner'], how: 'Ingredients & steps', add: 'Add to log', tot: 'Day total', re: 'Another option', k: 'kcal', g: 'g', nav: ['Weekly Menu', 'Menu'] },
+  RU: { t: 'Меню на Неделю', d: 'Обновляется каждую неделю, 3 приёма в день. Порции считаются по вашей норме калорий.', s: ['🌅 Завтрак', '☀️ Обед', '🌙 Ужин'], how: 'Состав и приготовление', add: 'Добавить в дневник', tot: 'Итого за день', re: 'Другой вариант', k: 'ккал', g: 'г', nav: ['Меню на Неделю', 'Меню'] }
+};
+const ml = k => ML[lang()][k];
+const pad = n => String(n).padStart(2, '0'), ds = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+function rng(seed) { let h = 0; for (let i = 0; i < seed.length; i++) h = (Math.imul(31, h) + seed.charCodeAt(i)) | 0; return () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+let sel = null, shuf = 0, cur = {};
+function plan() {
+  const r = rng(appState.currentUser.email + '|' + ds(monday(new Date())) + '|' + shuf), out = {};
+  ['b', 'l', 'd'].forEach(s => { const a = POOL[s].slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } out[s] = a.slice(0, 7); });
+  return out;
+}
+function meal(e, target) {
+  const base = e[2].reduce((s, [id, u]) => s + dbi(id).cal * u, 0), f = Math.min(2.2, Math.max(.5, target / base));
+  const ings = e[2].map(([id, u]) => {
+    const it = dbi(id); let q, lab;
+    if (PIECE.includes(id)) { q = Math.max(1, Math.round(u * f)); lab = '×' + q; } else { const g = Math.max(5, Math.round(u * f * 20) * 5); q = g / 100; lab = g + ml('g'); }
+    return { n: nm(it), lab, cal: it.cal * q, p: it.prot * q, c: it.carb * q, f: it.fat * q };
+  });
+  const m = { e: e[0], ings, cal: 0, p: 0, c: 0, f: 0 };
+  ings.forEach(i => { m.cal += i.cal; m.p += i.p; m.c += i.c; m.f += i.f; });
+  ['cal', 'p', 'c', 'f'].forEach(k => { m[k] = Math.round(m[k]); });
+  const n = ings.filter(i => i.n !== nm(dbi('i36'))).map(i => i.n);
+  m.title = n.slice(0, 3).join(' + ');
+  m.steps = ST[lang()][e[1]].map(s => s.replace('{a}', n[0]).replace('{b}', n[1] || n[0]).replace('{c}', n[2] || n[1] || n[0]));
+  return m;
+}
+function renderMenu() {
+  const u = appState.currentUser, tab = $('tab-menu'); if (!u || !u.targets || !tab) return;
+  const P = plan(), mon = monday(new Date()), todayI = (new Date().getDay() + 6) % 7, loc = LOC[lang()];
+  if (sel === null) sel = todayI;
+  const end = new Date(mon); end.setDate(end.getDate() + 6), fd = d => d.toLocaleDateString(loc, { day: 'numeric', month: 'short' });
+  const pills = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = new Date(mon); d.setDate(mon.getDate() + i); return '<button type="button" data-d="' + i + '" class="' + (i === sel ? 'on ' : '') + (i === todayI ? 'td' : '') + '">' + d.toLocaleDateString(loc, { weekday: 'short' }) + '<b>' + d.getDate() + '</b></button>'; }).join('');
+  let tot = 0; cur = {};
+  const meals = ['b', 'l', 'd'].map((s, k) => {
+    const m = meal(P[s][sel], u.targets.cal * [.3, .4, .3][k]); cur[s] = m; tot += m.cal;
+    return '<article class="nf-meal"><div class="nf-mh"><span class="nf-em">' + m.e + '</span><div><small>' + ml('s')[k] + '</small><h4>' + esc(m.title) + '</h4></div><b>' + m.cal + ' ' + ml('k') + '</b></div>' +
+      '<p>P ' + m.p + 'g · C ' + m.c + 'g · F ' + m.f + 'g</p><details><summary>' + ml('how') + '</summary><ul>' + m.ings.map(i => '<li><span>• ' + esc(i.n) + ' <b>' + i.lab + '</b></span><span style="opacity:.6">' + Math.round(i.cal) + '</span></li>').join('') + '</ul><ol>' + m.steps.map((x, i) => '<li><b style="color:rgb(var(--emerald-600))">' + (i + 1) + '.</b> ' + esc(x) + '</li>').join('') + '</ol></details>' +
+      '<button type="button" class="nf-btn" data-add="' + s + '"><i class="fa-solid fa-plus"></i> ' + ml('add') + '</button></article>';
+  }).join('');
+  tab.innerHTML = '<div class="nf-panel"><div class="nf-mh0"><div><h2>📅 ' + ml('t') + '</h2><p>' + ml('d') + '</p></div><div style="text-align:right"><div style="font-size:12px;font-weight:800;opacity:.7;margin-bottom:6px">' + fd(mon) + ' – ' + fd(end) + '</div><button type="button" class="nf-btn ghost" data-re><i class="fa-solid fa-shuffle"></i> ' + ml('re') + '</button></div></div><div class="nf-days">' + pills + '</div><div class="nf-meals">' + meals + '</div><p class="nf-tot">' + ml('tot') + ': <span style="color:rgb(var(--emerald-600))">' + tot + '</span> / ' + u.targets.cal + ' ' + ml('k') + '</p></div>';
+}
+(function () {
+  if (!$('tab-menu')) { const mt = document.createElement('div'); mt.id = 'tab-menu'; mt.className = 'tab-content hidden space-y-6'; document.querySelector('main').appendChild(mt); }
+  $('tab-menu').addEventListener('click', e => {
+    const d = e.target.closest('[data-d]'), a = e.target.closest('[data-add]'), r = e.target.closest('[data-re]');
+    if (d) { sel = +d.dataset.d; renderMenu(); }
+    else if (r) { shuf++; renderMenu(); }
+    else if (a) { const m = cur[a.dataset.add]; if (m) addMealToDailyLog(m.title, m.cal, m.p, m.c, m.f); }
+  });
+  const side = $('nav-fridge'), mob = document.querySelector('.mobile-nav-btn[onclick*="fridge"]');
+  if (side && !$('nav-menu')) side.insertAdjacentHTML('afterend', '<button onclick="switchTab(\'menu\')" id="nav-menu" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60"><i class="fa-solid fa-calendar-week text-sm"></i><span id="nav-menu-t"></span></button>');
+  if (mob && !$('mnav-menu')) mob.insertAdjacentHTML('afterend', '<button onclick="switchTab(\'menu\')" id="mnav-menu" class="mobile-nav-btn flex flex-col items-center p-1 text-slate-400"><i class="fa-solid fa-calendar-week text-lg"></i><span class="text-[10px] font-bold mt-0.5" id="mnav-menu-t"></span></button>');
+})();
+function labels() { const n = ml('nav'); if ($('nav-menu-t')) $('nav-menu-t').textContent = n[0]; if ($('mnav-menu-t')) $('mnav-menu-t').textContent = n[1]; }
+
+/* ---------- Qoşulmalar ---------- */
+const _sl = setLanguage;
+setLanguage = function (l) { _sl(l); labels(); stickers(); try { renderMenu(); } catch (e) {} };
+const _st = switchTab;
+switchTab = function (id) {
+  _st(id);
+  document.querySelectorAll('.mobile-nav-btn').forEach(b => { const m = /switchTab\('(\w+)'\)/.exec(b.getAttribute('onclick') || ''); b.classList.toggle('ft-active', !!m && m[1] === id); });
+  if (id === 'menu') { try { renderMenu(); } catch (e) { console.warn(e); } }
+};
+const _im = initMainApp;
+initMainApp = function () { _im(); try { renderMenu(); } catch (e) {} };
+
+/* ---------- UX trick-lər ---------- */
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('main .rounded-3xl'); if (!c) return;
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+}, { passive: true });
+function burst(x, y, set) {
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('span'), a = Math.random() * 6.28, d = 60 + Math.random() * 110;
+    p.className = 'nf-bp'; p.textContent = set[i % set.length]; p.style.left = x + 'px'; p.style.top = y + 'px';
+    p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d - 40 + 'px'); p.style.setProperty('--r', Math.random() * 360 + 'deg');
+    document.body.appendChild(p); setTimeout(() => p.remove(), 1000);
+  }
+}
+const _am = addMealToDailyLog;
+addMealToDailyLog = function () {
+  const u = appState.currentUser, before = u ? getUserLogs().cal : 0;
+  _am.apply(this, arguments);
+  setTimeout(() => {
+    const r = ($('dash-ring-progress') || document.body).getBoundingClientRect(), goal = u && u.targets && before < u.targets.cal && getUserLogs().cal >= u.targets.cal;
+    burst(r.left + r.width / 2, r.top + r.height / 2, goal ? ['🎯', '🏆', '🎉', '✨'] : ['✨', '💜', '🥗', '⭐']);
+  }, 350);
+};
+function countUp() {
+  const el = $('dash-consumed-cal'); if (!el) return;
+  const to = parseInt(el.textContent) || 0, from = +(el.dataset.p || 0); el.dataset.p = to; if (from === to) return;
+  const s = performance.now();
+  (function f(n) { const p = Math.min(1, (n - s) / 700); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(s);
+}
+const _u = updateUserUIInfo;
+updateUserUIInfo = function () {
+  _u.apply(this, arguments);
+  try {
+    countUp(); renderMenu();
+    const u = appState.currentUser; if (!u || isVip(u.email)) return;
+    const h = new Date().getHours(), k = h < 5 || h >= 22 ? 3 : h < 12 ? 0 : h < 18 ? 1 : 2;
+    const G = { AZ: ['Sabahın xeyir', 'Günün xeyir', 'Axşamın xeyir', 'Salam'], EN: ['Good morning', 'Good afternoon', 'Good evening', 'Hello'], RU: ['Доброе утро', 'Добрый день', 'Добрый вечер', 'Привет'] };
+    $('banner-welcome-title').textContent = G[lang()][k] + ', ' + (u.name || '').split(' ')[0] + ' 👋';
+  } catch (e) {}
+};
+labels(); stickers(); setLanguage(lang());
+})();
+</script>
+
 </body>
 </html>
