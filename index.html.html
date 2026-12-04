@@ -4926,7 +4926,7 @@ updateUserUIInfo = function () {
 labels(); stickers(); setLanguage(lang());
 })();
 </script>
-<!-- ======= NutriFit FIX v5: bunu index.html-də ƏN SON </body> teqindən ƏVVƏL yapışdır ======= -->
+<!-- ======= NutriFit FIX v4: bunu index.html-də ƏN SON </body> teqindən ƏVVƏL yapışdır ======= -->
 <style>
 .nf-ph{position:relative;height:150px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:54px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(6,182,212,.2))}
 .nf-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:nfUp .5s both}
@@ -4990,19 +4990,19 @@ const cb = $('at-contact'); if (cb) cb.onclick = openContact2;
 /* =====================================================
    2) HƏFTƏLİK MENYU: real reseptlər (Spoonacular, Worker vasitəsilə)
    ===================================================== */
-const RECIPE_API = 'https://nutrifit-recipes.huseynoverdem.workers.dev';
+const RECIPE_API = 'https://nutrifit-recipes.huseynoverdem.workers.dev/'; // <-- Cloudflare Worker URL-ni bura yaz, məs: 'https://nutrifit-recipes.SENIN-ADIN.workers.dev'
 const LOC = { AZ: 'az', EN: 'en', RU: 'ru' }, LN = { AZ: 'Azerbaijani', EN: 'English', RU: 'Russian' };
 const ML = {
-  AZ: { t: 'Həftəlik Menyu', d: 'Hər həftə yenilənir. Reseptlər real mənbələrdən gəlir və hər öyün sənin gündəlik kalori hədəfinə uyğun seçilir.', s: ['🌅 Səhər', '☀️ Nahar', '🌙 Şam'], how: 'Tərkib və hazırlanma', ing: 'Tərkib', st: 'Hazırlanma', add: 'Gündəliyə əlavə et', tot: 'Gün cəmi', re: 'Başqa reseptlər', k: 'kkal', min: 'dəq', src: 'Mənbə', load: 'Sənə uyğun reseptlər seçilir…', setup: 'Resept serveri qoşulmayıb. Worker kodunu Cloudflare-də yerləşdirib RECIPE_API sətrinə URL-i yaz.', quota: 'Resept xidmətinin günlük limiti dolub. Sabah yenidən cəhd et.', fail: 'Reseptləri yükləmək alınmadı.', retry: 'Yenidən cəhd et', tr: 'Reseptlər Azərbaycan dilinə tam tərcümə olunur…' },
+  AZ: { t: 'Həftəlik Menyu', d: 'Hər həftə yenilənir. Reseptlər real mənbələrdən gəlir və hər öyün sənin gündəlik kalori hədəfinə uyğun seçilir.', s: ['🌅 Səhər', '☀️ Nahar', '🌙 Şam'], how: 'Tərkib və hazırlanma', ing: 'Tərkib', st: 'Hazırlanma', add: 'Gündəliyə əlavə et', tot: 'Gün cəmi', re: 'Başqa reseptlər', k: 'kkal', min: 'dəq', src: 'Mənbə', load: 'Sənə uyğun reseptlər seçilir…', setup: 'Resept serveri qoşulmayıb. Worker kodunu Cloudflare-də yerləşdirib RECIPE_API sətrinə URL-i yaz.', quota: 'Resept xidmətinin günlük limiti dolub. Sabah yenidən cəhd et.', fail: 'Reseptləri yükləmək alınmadı.', retry: 'Yenidən cəhd et', tr: 'Tərcümə olunur…' },
   EN: { t: 'Weekly Menu', d: 'Refreshed every week. Recipes come from real sources and each meal is picked to fit your daily calorie target.', s: ['🌅 Breakfast', '☀️ Lunch', '🌙 Dinner'], how: 'Ingredients & method', ing: 'Ingredients', st: 'Method', add: 'Add to log', tot: 'Day total', re: 'Other recipes', k: 'kcal', min: 'min', src: 'Source', load: 'Picking recipes that fit you…', setup: 'Recipe server is not connected. Deploy the Worker and set RECIPE_API.', quota: 'Daily limit of the recipe service reached. Try again tomorrow.', fail: 'Could not load recipes.', retry: 'Try again', tr: 'Translating…' },
-  RU: { t: 'Меню на Неделю', d: 'Обновляется каждую неделю. Рецепты из реальных источников, каждое блюдо подбирается под вашу дневную норму калорий.', s: ['🌅 Завтрак', '☀️ Обед', '🌙 Ужин'], how: 'Состав и приготовление', ing: 'Состав', st: 'Приготовление', add: 'Добавить в дневник', tot: 'Итого за день', re: 'Другие рецепты', k: 'ккал', min: 'мин', src: 'Источник', load: 'Подбираем рецепты для вас…', setup: 'Сервер рецептов не подключён. Разверните Worker и укажите RECIPE_API.', quota: 'Дневной лимит сервиса рецептов исчерпан. Попробуйте завтра.', fail: 'Не удалось загрузить рецепты.', retry: 'Повторить', tr: 'Рецепты полностью переводятся на русский…' }
+  RU: { t: 'Меню на Неделю', d: 'Обновляется каждую неделю. Рецепты из реальных источников, каждое блюдо подбирается под вашу дневную норму калорий.', s: ['🌅 Завтрак', '☀️ Обед', '🌙 Ужин'], how: 'Состав и приготовление', ing: 'Состав', st: 'Приготовление', add: 'Добавить в дневник', tot: 'Итого за день', re: 'Другие рецепты', k: 'ккал', min: 'мин', src: 'Источник', load: 'Подбираем рецепты для вас…', setup: 'Сервер рецептов не подключён. Разверните Worker и укажите RECIPE_API.', quota: 'Дневной лимит сервиса рецептов исчерпан. Попробуйте завтра.', fail: 'Не удалось загрузить рецепты.', retry: 'Повторить', tr: 'Перевод…' }
 };
 const ml = k => (ML[lang()] || ML.AZ)[k];
 const pad = n => String(n).padStart(2, '0'), ds = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
 let sel = null, shuf = 0, cur = {}, data = null, dataKey = '', busy = false, err = '', errKey = '', ttried = {};
-const trGet = (k, L) => { try { return JSON.parse(localStorage.getItem('nf_tr2_' + (L || lang()) + '_' + k) || '{}'); } catch (e) { return {}; } };
-const trSet = (k, v, L) => { try { localStorage.setItem('nf_tr2_' + (L || lang()) + '_' + k, JSON.stringify(v)); } catch (e) {} };
+const trGet = k => { try { return JSON.parse(localStorage.getItem('nf_tr_' + lang() + '_' + k) || '{}'); } catch (e) { return {}; } };
+const trSet = (k, v) => { try { localStorage.setItem('nf_tr_' + lang() + '_' + k, JSON.stringify(v)); } catch (e) {} };
 const parseJson = raw => { const t = String(raw).replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''), a = t.indexOf('{'), b = t.lastIndexOf('}'); return JSON.parse(t.slice(a, b + 1)); };
 const keyNow = () => { const u = appState.currentUser; return ds(monday(new Date())) + '|' + u.targets.cal + '|' + shuf + '|' + u.email.toLowerCase(); };
 const okUrl = s => /^https?:\/\//i.test(s || '') ? s : '';
@@ -5034,12 +5034,15 @@ function shell(range, body) {
     '<button type="button" class="nf-btn ghost" data-mr><i class="fa-solid fa-shuffle"></i> ' + ml('re') + '</button></div></div>' + body + '</div>';
 }
 function detailHtml(r) {
-  const T = trGet('r')[r.id] || {};
-  const ings = (T.i && T.i.length) ? T.i : r.ings, steps = (T.s && T.s.length) ? T.s : r.steps;
+  const T = trGet('d')[r.id] || {};
+  const ings = (T.ings && T.ings.length === r.ings.length) ? T.ings : r.ings;
+  const steps = (T.steps && T.steps.length === r.steps.length) ? T.steps : r.steps;
   return '<p style="font-weight:800;margin-top:8px">' + ml('ing') + '</p><ul>' + ings.map(x => '<li><span>• ' + esc(x) + '</span></li>').join('') + '</ul>' +
     '<p style="font-weight:800;margin-top:10px">' + ml('st') + '</p><ol>' + steps.map((x, i) => '<li><b style="color:rgb(var(--emerald-600))">' + (i + 1) + '.</b> ' + esc(x) + '</li>').join('') + '</ol>';
 }
-function frame() {
+function paint() {
+  const u = appState.currentUser, tab = $('tab-menu');
+  if (!u || !data || !tab) return;
   const mon = monday(new Date()), todayI = (new Date().getDay() + 6) % 7, loc = LOC[lang()] || 'az';
   if (sel === null) sel = todayI;
   const end = new Date(mon); end.setDate(end.getDate() + 6);
@@ -5048,76 +5051,52 @@ function frame() {
     const d = new Date(mon); d.setDate(mon.getDate() + i);
     return '<button type="button" data-md="' + i + '" class="' + (i === sel ? 'on ' : '') + (i === todayI ? 'td' : '') + '">' + d.toLocaleDateString(loc, { weekday: 'short' }) + '<b>' + d.getDate() + '</b></button>';
   }).join('');
-  return { range: fd(mon) + ' – ' + fd(end), pills: '<div class="nf-days">' + pills + '</div>' };
-}
-function paint() {
-  const u = appState.currentUser, tab = $('tab-menu');
-  if (!u || !data || !tab) return;
-  const F = frame(), St = trGet('r'); let tot = 0; cur = {};
+  const T = trGet('t'); let tot = 0; cur = {};
   const meals = ['b', 'l', 'd'].map((s, k) => {
     const r = data[s][sel]; cur[s] = r; tot += r.cal;
-    const link = okUrl(r.src), title = (St[r.id] && St[r.id].t) || r.title;
+    const link = okUrl(r.src);
     return '<article class="nf-meal"><div class="nf-ph">🍽️' + (r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>' +
-      '<div class="nf-mh"><div><small>' + ml('s')[k] + '</small><h4>' + esc(title) + '</h4></div><b>' + r.cal + ' ' + ml('k') + '</b></div>' +
+      '<div class="nf-mh"><div><small>' + ml('s')[k] + '</small><h4>' + esc(T[r.id] || r.title) + '</h4></div><b>' + r.cal + ' ' + ml('k') + '</b></div>' +
       '<p>P ' + r.p + 'g · C ' + r.c + 'g · F ' + r.f + 'g' + (r.time ? ' · ⏱ ' + r.time + ' ' + ml('min') : '') + '</p>' +
-      '<details><summary>' + ml('how') + '</summary><div>' + detailHtml(r) + '</div></details>' +
+      '<details><summary data-rk="' + s + '">' + ml('how') + '</summary><div id="rd-' + s + '">' + detailHtml(r) + '</div></details>' +
       (link ? '<div class="nf-ph-c" style="text-align:left;margin-top:0"><a href="' + esc(link) + '" target="_blank" rel="noopener">' + ml('src') + ': ' + esc(r.srcName || 'spoonacular.com') + '</a></div>' : '') +
       '<button type="button" class="nf-btn" data-ma="' + s + '"><i class="fa-solid fa-plus"></i> ' + ml('add') + '</button></article>';
   }).join('');
-  tab.innerHTML = shell(F.range, F.pills + '<div class="nf-meals">' + meals + '</div><p class="nf-tot">' + ml('tot') + ': <span style="color:rgb(var(--emerald-600))">' + tot + '</span> / ' + u.targets.cal + ' ' + ml('k') + '</p>');
+  tab.innerHTML = shell(fd(mon) + ' – ' + fd(end), '<div class="nf-days">' + pills + '</div><div class="nf-meals">' + meals + '</div><p class="nf-tot">' + ml('tot') + ': <span style="color:rgb(var(--emerald-600))">' + tot + '</span> / ' + u.targets.cal + ' ' + ml('k') + '</p>');
+  ensureTitles();
 }
-
-/* ---- tam tərcümə: başlıq + tərkib + hazırlanma, metrik ölçülərlə ---- */
-const pend = {}; let showTok = 0, bgOn = false;
-async function translateOne(r, L) {
-  const sys = 'You are a professional culinary translator. Translate the recipe into ' + LN[L] + '. Translate EVERYTHING completely: the title, every ingredient line and every step. Leave no English sentences; keep only unavoidable brand names. Convert US units to metric (cups to ml or g, oz and lb to g or kg, Fahrenheit to Celsius) and round sensibly. Reply ONLY with JSON: {"title":"...","ingredients":["..."],"steps":["..."]} with exactly the same number of ingredients and steps, in the same order.';
-  let last = null;
-  for (let a = 0; a < 2; a++) {
-    try {
-      const raw = await chatCallGemini('auto', sys, [{ role: 'user', text: JSON.stringify({ title: r.title, ingredients: r.ings, steps: r.steps }) }], null);
-      const o = parseJson(raw);
-      if (typeof o.title === 'string' && o.title && Array.isArray(o.ingredients) && o.ingredients.length && Array.isArray(o.steps) && o.steps.length) {
-        const st = trGet('r', L); st[r.id] = { t: o.title, i: o.ingredients.map(String), s: o.steps.map(String) }; trSet('r', st, L);
-        return true;
-      }
-    } catch (e) { last = e; }
-  }
-  console.warn('translate failed for', r.id, last);
-  return false;
+async function ensureTitles() {
+  const L = lang(); if (L === 'EN' || !data || typeof chatCallGemini !== 'function') return;
+  const store = trGet('t'), seen = {};
+  const need = [].concat(data.b, data.l, data.d).filter(r => { if (store[r.id] || seen[r.id] || ttried[L + r.id]) return false; seen[r.id] = 1; return true; });
+  if (!need.length) return;
+  need.forEach(r => { ttried[L + r.id] = 1; });
+  try {
+    const raw = await chatCallGemini('auto', 'You translate recipe titles into ' + LN[L] + '. Reply ONLY with a JSON object mapping each id (string) to the translated title.', [{ role: 'user', text: JSON.stringify(need.map(r => ({ id: String(r.id), title: r.title }))) }], null);
+    const o = parseJson(raw), st = trGet('t');
+    Object.keys(o).forEach(k => { if (typeof o[k] === 'string' && o[k]) st[k] = o[k]; });
+    trSet('t', st);
+    if (menuVisible() && data) paint();
+  } catch (e) { console.warn('title translate failed', e); }
 }
-function dayDone(i) { const st = trGet('r'); return ['b', 'l', 'd'].every(s => st[data[s][i].id]); }
-function ensureDay(i) {
-  const L = lang(), k = L + i;
-  if (pend[k]) return pend[k];
-  const st = trGet('r', L);
-  const list = ['b', 'l', 'd'].map(s => data[s][i]).filter((r, ix, arr) => !st[r.id] && arr.findIndex(x => x.id === r.id) === ix);
-  if (!list.length) return Promise.resolve();
-  pend[k] = Promise.all(list.map(r => translateOne(r, L))).finally(() => { delete pend[k]; });
-  return pend[k];
-}
-async function bg() {
-  if (bgOn || lang() === 'EN' || !data || typeof chatCallGemini !== 'function') return;
-  bgOn = true;
-  try { for (let d = 1; d < 7; d++) { const i = (sel + d) % 7; if (!dayDone(i)) { await ensureDay(i); if (!dayDone(i)) break; } } } finally { bgOn = false; }
-}
-async function show() {
-  const tab = $('tab-menu'), my = ++showTok;
-  if (!data || !tab) return;
-  if (lang() !== 'EN' && typeof chatCallGemini === 'function' && !dayDone(sel)) {
-    const F = frame();
-    tab.innerHTML = shell(F.range, F.pills + '<p class="nf-empty"><i class="fa-solid fa-circle-notch animate-spin"></i> ' + ml('tr') + '</p>');
-    try { await Promise.race([ensureDay(sel), new Promise((_, j) => setTimeout(j, 45000))]); } catch (e) {}
-    if (my !== showTok || !menuVisible()) return;
-  }
-  paint();
-  bg();
+async function translateDetail(s) {
+  const L = lang(), r = cur[s];
+  if (L === 'EN' || !r || typeof chatCallGemini !== 'function') return;
+  const st = trGet('d'); if (st[r.id]) return;
+  const box = $('rd-' + s); if (box) box.insertAdjacentHTML('afterbegin', '<p id="rd-tr-' + s + '" style="opacity:.6;font-size:12px">' + ml('tr') + '</p>');
+  try {
+    const raw = await chatCallGemini('auto', 'Translate this recipe into ' + LN[L] + '. Keep numbers and quantities. Reply ONLY with JSON: {"ings":[...],"steps":[...]} with exactly the same number of items as the input arrays, in the same order.', [{ role: 'user', text: JSON.stringify({ ings: r.ings, steps: r.steps }) }], null);
+    const o = parseJson(raw);
+    if (Array.isArray(o.ings) && Array.isArray(o.steps)) { st[r.id] = { ings: o.ings.map(String), steps: o.steps.map(String) }; trSet('d', st); }
+  } catch (e) { console.warn('detail translate failed', e); }
+  const b2 = $('rd-' + s); if (b2 && cur[s] === r) b2.innerHTML = detailHtml(r);
 }
 function renderMenu2() {
   const u = appState.currentUser, tab = $('tab-menu');
   if (!u || !u.targets || !tab) return;
   if (!/^https?:\/\//i.test(RECIPE_API)) { tab.innerHTML = shell('', '<p class="nf-empty">' + ml('setup') + '</p>'); return; }
   const key = keyNow();
-  if (data && dataKey === key) { show(); return; }
+  if (data && dataKey === key) { paint(); return; }
   if (err && errKey === key) {
     tab.innerHTML = shell('', '<p class="nf-empty">' + (err === 'quota' ? ml('quota') : ml('fail')) + '</p><div style="text-align:center"><button type="button" class="nf-btn" data-retry>' + ml('retry') + '</button></div>');
     return;
@@ -5131,11 +5110,12 @@ const menuVisible = () => { const t = $('tab-menu'); return t && !t.classList.co
 (function () {
   const t = $('tab-menu'); if (!t) return;
   t.addEventListener('click', e => {
+    const sm = e.target.closest('summary[data-rk]'); if (sm) { translateDetail(sm.dataset.rk); return; }
     const d = e.target.closest('[data-md]'), a = e.target.closest('[data-ma]'), r = e.target.closest('[data-mr]'), rt = e.target.closest('[data-retry]');
-    if (d) { sel = +d.dataset.md; show(); }
+    if (d) { sel = +d.dataset.md; paint(); }
     else if (r) { if (busy) return; shuf++; data = null; err = ''; renderMenu2(); }
     else if (rt) { err = ''; renderMenu2(); }
-    else if (a) { const m = cur[a.dataset.ma]; if (m) addMealToDailyLog(((trGet('r')[m.id] || {}).t || m.title), m.cal, m.p, m.c, m.f); }
+    else if (a) { const m = cur[a.dataset.ma]; if (m) addMealToDailyLog((trGet('t')[m.id] || m.title), m.cal, m.p, m.c, m.f); }
   });
 })();
 
@@ -5291,6 +5271,7 @@ initMainApp = function () { _im(); try { renderWorkout(); if (menuVisible()) ren
 try { if (appState.currentUser) { renderWorkout(); if (menuVisible()) renderMenu2(); } } catch (e) {}
 })();
 </script>
+
 
 </body>
 </html>
