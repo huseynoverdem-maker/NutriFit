@@ -4926,6 +4926,351 @@ updateUserUIInfo = function () {
 labels(); stickers(); setLanguage(lang());
 })();
 </script>
+<!-- ======= NutriFit FIX v4: bunu index.html-də ƏN SON </body> teqindən ƏVVƏL yapışdır ======= -->
+<style>
+.nf-ph{position:relative;height:150px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:54px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(6,182,212,.2))}
+.nf-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:nfUp .5s both}
+.nf-ph-c{font-size:9.5px;opacity:.45;text-align:right;margin-top:-4px}
+.wk-badge{font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.wk-h{background:#ffe4e6;color:#be123c}.wk-m{background:#fef3c7;color:#b45309}.wk-l{background:#d1fae5;color:#047857}
+html.dark .wk-h{background:rgba(244,63,94,.2);color:#fda4af}html.dark .wk-m{background:rgba(245,158,11,.2);color:#fcd34d}html.dark .wk-l{background:rgba(16,185,129,.2);color:#6ee7b7}
+</style>
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const lang = () => appState.lang || 'AZ';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const shuffle = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* =====================================================
+   1) GERİ DÖNÜŞ / ƏLAQƏ FORMASI (giriş səhifəsi)
+   ===================================================== */
+const MAIL = 'huseynoverdem@gmail.com';
+const CT = {
+  AZ: { t: 'Bizimlə əlaqə', p: 'Sualın və ya təklifin var? Yaz, mesaj birbaşa komandaya çatsın.', n: 'Adın', e: 'E-poçtun', m: 'Mesajın', s: 'Göndər', ok: 'Mesaj göndərildi. Təşəkkürlər!', short: 'Mesaj çox qısadır və ya e-poçt yanlışdır.', fail: 'Avtomatik göndərmə alınmadı. Aşağıdakı düymə ilə e-poçt proqramından göndərə bilərsən.', mail: '✉ E-poçt proqramı ilə göndər' },
+  EN: { t: 'Contact us', p: 'Have a question or idea? Write to us and it reaches the team directly.', n: 'Your name', e: 'Your email', m: 'Your message', s: 'Send', ok: 'Message sent. Thank you!', short: 'Message is too short or the email is invalid.', fail: 'Automatic sending failed. You can send it with your mail app using the button below.', mail: '✉ Send with mail app' },
+  RU: { t: 'Свяжитесь с нами', p: 'Есть вопрос или идея? Напишите, и сообщение дойдёт прямо до команды.', n: 'Ваше имя', e: 'Ваша почта', m: 'Сообщение', s: 'Отправить', ok: 'Сообщение отправлено. Спасибо!', short: 'Сообщение слишком короткое или почта неверна.', fail: 'Автоматическая отправка не удалась. Отправьте через почтовое приложение кнопкой ниже.', mail: '✉ Отправить через почту' }
+};
+function openContact2() {
+  const C = CT[lang()] || CT.AZ;
+  const o = document.createElement('div');
+  o.className = 'nf-ov';
+  o.innerHTML = '<div class="nf-mod"><button type="button" class="nf-x" aria-label="close">✕</button><h3>' + C.t + '</h3><p>' + C.p + '</p>' +
+    '<input id="nc2-n" placeholder="' + C.n + '"><input id="nc2-e" type="email" placeholder="' + C.e + '"><textarea id="nc2-m" rows="4" maxlength="2000" placeholder="' + C.m + '"></textarea>' +
+    '<button type="button" id="nc2-go" class="nf-btn">' + C.s + '</button><div id="nc2-s"></div></div>';
+  o.addEventListener('mousedown', e => { if (e.target === o || e.target.closest('.nf-x')) o.remove(); });
+  document.body.appendChild(o);
+  $('nc2-go').onclick = async () => {
+    const n = $('nc2-n').value.trim(), e = $('nc2-e').value.trim(), m = $('nc2-m').value.trim(), s = $('nc2-s'), b = $('nc2-go');
+    s.className = ''; s.textContent = '';
+    if (m.length < 5 || e.indexOf('@') < 1) { s.className = 'bad'; s.textContent = C.short; return; }
+    b.disabled = true;
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + MAIL, {
+        method: 'POST', signal: ctl.signal,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name: n || '-', email: e, message: m, _replyto: e, _subject: 'NutriFit · Contact', _template: 'table', _captcha: 'false' })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || ('http_' + r.status));
+      o.remove(); showToast(C.ok, 'success');
+    } catch (x) {
+      const href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('NutriFit · Contact') + '&body=' + encodeURIComponent(m + '\n\n— ' + (n || '') + ' <' + e + '>');
+      s.innerHTML = '<p class="bad" style="margin-bottom:8px">' + esc(C.fail) + '</p><a class="nf-btn" style="display:block;text-align:center;text-decoration:none" href="' + href + '">' + C.mail + '</a>';
+      console.warn('contact send failed:', x && x.message);
+    } finally { clearTimeout(tm); b.disabled = false; }
+  };
+}
+const cb = $('at-contact'); if (cb) cb.onclick = openContact2;
+
+/* =====================================================
+   2) HƏFTƏLİK MENYU: real reseptlər (Spoonacular, Worker vasitəsilə)
+   ===================================================== */
+const RECIPE_API = 'https://nutrifit-recipes.huseynoverdem.workers.dev/'; // <-- Cloudflare Worker URL-ni bura yaz, məs: 'https://nutrifit-recipes.SENIN-ADIN.workers.dev'
+const LOC = { AZ: 'az', EN: 'en', RU: 'ru' }, LN = { AZ: 'Azerbaijani', EN: 'English', RU: 'Russian' };
+const ML = {
+  AZ: { t: 'Həftəlik Menyu', d: 'Hər həftə yenilənir. Reseptlər real mənbələrdən gəlir və hər öyün sənin gündəlik kalori hədəfinə uyğun seçilir.', s: ['🌅 Səhər', '☀️ Nahar', '🌙 Şam'], how: 'Tərkib və hazırlanma', ing: 'Tərkib', st: 'Hazırlanma', add: 'Gündəliyə əlavə et', tot: 'Gün cəmi', re: 'Başqa reseptlər', k: 'kkal', min: 'dəq', src: 'Mənbə', load: 'Sənə uyğun reseptlər seçilir…', setup: 'Resept serveri qoşulmayıb. Worker kodunu Cloudflare-də yerləşdirib RECIPE_API sətrinə URL-i yaz.', quota: 'Resept xidmətinin günlük limiti dolub. Sabah yenidən cəhd et.', fail: 'Reseptləri yükləmək alınmadı.', retry: 'Yenidən cəhd et', tr: 'Tərcümə olunur…' },
+  EN: { t: 'Weekly Menu', d: 'Refreshed every week. Recipes come from real sources and each meal is picked to fit your daily calorie target.', s: ['🌅 Breakfast', '☀️ Lunch', '🌙 Dinner'], how: 'Ingredients & method', ing: 'Ingredients', st: 'Method', add: 'Add to log', tot: 'Day total', re: 'Other recipes', k: 'kcal', min: 'min', src: 'Source', load: 'Picking recipes that fit you…', setup: 'Recipe server is not connected. Deploy the Worker and set RECIPE_API.', quota: 'Daily limit of the recipe service reached. Try again tomorrow.', fail: 'Could not load recipes.', retry: 'Try again', tr: 'Translating…' },
+  RU: { t: 'Меню на Неделю', d: 'Обновляется каждую неделю. Рецепты из реальных источников, каждое блюдо подбирается под вашу дневную норму калорий.', s: ['🌅 Завтрак', '☀️ Обед', '🌙 Ужин'], how: 'Состав и приготовление', ing: 'Состав', st: 'Приготовление', add: 'Добавить в дневник', tot: 'Итого за день', re: 'Другие рецепты', k: 'ккал', min: 'мин', src: 'Источник', load: 'Подбираем рецепты для вас…', setup: 'Сервер рецептов не подключён. Разверните Worker и укажите RECIPE_API.', quota: 'Дневной лимит сервиса рецептов исчерпан. Попробуйте завтра.', fail: 'Не удалось загрузить рецепты.', retry: 'Повторить', tr: 'Перевод…' }
+};
+const ml = k => (ML[lang()] || ML.AZ)[k];
+const pad = n => String(n).padStart(2, '0'), ds = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+let sel = null, shuf = 0, cur = {}, data = null, dataKey = '', busy = false, err = '', errKey = '', ttried = {};
+const trGet = k => { try { return JSON.parse(localStorage.getItem('nf_tr_' + lang() + '_' + k) || '{}'); } catch (e) { return {}; } };
+const trSet = (k, v) => { try { localStorage.setItem('nf_tr_' + lang() + '_' + k, JSON.stringify(v)); } catch (e) {} };
+const parseJson = raw => { const t = String(raw).replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''), a = t.indexOf('{'), b = t.lastIndexOf('}'); return JSON.parse(t.slice(a, b + 1)); };
+const keyNow = () => { const u = appState.currentUser; return ds(monday(new Date())) + '|' + u.targets.cal + '|' + shuf + '|' + u.email.toLowerCase(); };
+const okUrl = s => /^https?:\/\//i.test(s || '') ? s : '';
+
+async function loadWeek() {
+  const u = appState.currentUser, key = keyNow(), ck = 'nf_menu3_' + u.email.toLowerCase();
+  try { const c = JSON.parse(localStorage.getItem(ck) || 'null'); if (c && c.key === key) return c.data; } catch (e) {}
+  const wk = ds(monday(new Date())) + (shuf ? '-' + shuf : ''), out = {};
+  await Promise.all([['b', .3], ['l', .4], ['d', .3]].map(async ([s, k]) => {
+    const t = u.targets.cal * k;
+    const url = RECIPE_API.replace(/\/$/, '') + '/recipes?slot=' + s + '&min=' + Math.round(t * .85) + '&max=' + Math.round(t * 1.1) + '&prot=' + Math.round(t * .15 / 4) + '&week=' + encodeURIComponent(wk);
+    const r = await fetch(url), j = await r.json().catch(() => ({}));
+    if (j.error) throw new Error(j.error);
+    out[s] = j.items || [];
+  }));
+  const rr = rng(hash(key));
+  ['b', 'l', 'd'].forEach(s => {
+    const a = shuffle(out[s], rr);
+    if (!a.length) throw new Error('empty');
+    const res = []; for (let i = 0; i < 7; i++) res.push(a[i % a.length]);
+    out[s] = res;
+  });
+  try { localStorage.setItem(ck, JSON.stringify({ key, data: out })); } catch (e) {}
+  return out;
+}
+function shell(range, body) {
+  return '<div class="nf-panel"><div class="nf-mh0"><div><h2>📅 ' + ml('t') + '</h2><p>' + ml('d') + '</p></div><div style="text-align:right">' +
+    (range ? '<div style="font-size:12px;font-weight:800;opacity:.7;margin-bottom:6px">' + range + '</div>' : '') +
+    '<button type="button" class="nf-btn ghost" data-mr><i class="fa-solid fa-shuffle"></i> ' + ml('re') + '</button></div></div>' + body + '</div>';
+}
+function detailHtml(r) {
+  const T = trGet('d')[r.id] || {};
+  const ings = (T.ings && T.ings.length === r.ings.length) ? T.ings : r.ings;
+  const steps = (T.steps && T.steps.length === r.steps.length) ? T.steps : r.steps;
+  return '<p style="font-weight:800;margin-top:8px">' + ml('ing') + '</p><ul>' + ings.map(x => '<li><span>• ' + esc(x) + '</span></li>').join('') + '</ul>' +
+    '<p style="font-weight:800;margin-top:10px">' + ml('st') + '</p><ol>' + steps.map((x, i) => '<li><b style="color:rgb(var(--emerald-600))">' + (i + 1) + '.</b> ' + esc(x) + '</li>').join('') + '</ol>';
+}
+function paint() {
+  const u = appState.currentUser, tab = $('tab-menu');
+  if (!u || !data || !tab) return;
+  const mon = monday(new Date()), todayI = (new Date().getDay() + 6) % 7, loc = LOC[lang()] || 'az';
+  if (sel === null) sel = todayI;
+  const end = new Date(mon); end.setDate(end.getDate() + 6);
+  const fd = d => d.toLocaleDateString(loc, { day: 'numeric', month: 'short' });
+  const pills = [0, 1, 2, 3, 4, 5, 6].map(i => {
+    const d = new Date(mon); d.setDate(mon.getDate() + i);
+    return '<button type="button" data-md="' + i + '" class="' + (i === sel ? 'on ' : '') + (i === todayI ? 'td' : '') + '">' + d.toLocaleDateString(loc, { weekday: 'short' }) + '<b>' + d.getDate() + '</b></button>';
+  }).join('');
+  const T = trGet('t'); let tot = 0; cur = {};
+  const meals = ['b', 'l', 'd'].map((s, k) => {
+    const r = data[s][sel]; cur[s] = r; tot += r.cal;
+    const link = okUrl(r.src);
+    return '<article class="nf-meal"><div class="nf-ph">🍽️' + (r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>' +
+      '<div class="nf-mh"><div><small>' + ml('s')[k] + '</small><h4>' + esc(T[r.id] || r.title) + '</h4></div><b>' + r.cal + ' ' + ml('k') + '</b></div>' +
+      '<p>P ' + r.p + 'g · C ' + r.c + 'g · F ' + r.f + 'g' + (r.time ? ' · ⏱ ' + r.time + ' ' + ml('min') : '') + '</p>' +
+      '<details><summary data-rk="' + s + '">' + ml('how') + '</summary><div id="rd-' + s + '">' + detailHtml(r) + '</div></details>' +
+      (link ? '<div class="nf-ph-c" style="text-align:left;margin-top:0"><a href="' + esc(link) + '" target="_blank" rel="noopener">' + ml('src') + ': ' + esc(r.srcName || 'spoonacular.com') + '</a></div>' : '') +
+      '<button type="button" class="nf-btn" data-ma="' + s + '"><i class="fa-solid fa-plus"></i> ' + ml('add') + '</button></article>';
+  }).join('');
+  tab.innerHTML = shell(fd(mon) + ' – ' + fd(end), '<div class="nf-days">' + pills + '</div><div class="nf-meals">' + meals + '</div><p class="nf-tot">' + ml('tot') + ': <span style="color:rgb(var(--emerald-600))">' + tot + '</span> / ' + u.targets.cal + ' ' + ml('k') + '</p>');
+  ensureTitles();
+}
+async function ensureTitles() {
+  const L = lang(); if (L === 'EN' || !data || typeof chatCallGemini !== 'function') return;
+  const store = trGet('t'), seen = {};
+  const need = [].concat(data.b, data.l, data.d).filter(r => { if (store[r.id] || seen[r.id] || ttried[L + r.id]) return false; seen[r.id] = 1; return true; });
+  if (!need.length) return;
+  need.forEach(r => { ttried[L + r.id] = 1; });
+  try {
+    const raw = await chatCallGemini('auto', 'You translate recipe titles into ' + LN[L] + '. Reply ONLY with a JSON object mapping each id (string) to the translated title.', [{ role: 'user', text: JSON.stringify(need.map(r => ({ id: String(r.id), title: r.title }))) }], null);
+    const o = parseJson(raw), st = trGet('t');
+    Object.keys(o).forEach(k => { if (typeof o[k] === 'string' && o[k]) st[k] = o[k]; });
+    trSet('t', st);
+    if (menuVisible() && data) paint();
+  } catch (e) { console.warn('title translate failed', e); }
+}
+async function translateDetail(s) {
+  const L = lang(), r = cur[s];
+  if (L === 'EN' || !r || typeof chatCallGemini !== 'function') return;
+  const st = trGet('d'); if (st[r.id]) return;
+  const box = $('rd-' + s); if (box) box.insertAdjacentHTML('afterbegin', '<p id="rd-tr-' + s + '" style="opacity:.6;font-size:12px">' + ml('tr') + '</p>');
+  try {
+    const raw = await chatCallGemini('auto', 'Translate this recipe into ' + LN[L] + '. Keep numbers and quantities. Reply ONLY with JSON: {"ings":[...],"steps":[...]} with exactly the same number of items as the input arrays, in the same order.', [{ role: 'user', text: JSON.stringify({ ings: r.ings, steps: r.steps }) }], null);
+    const o = parseJson(raw);
+    if (Array.isArray(o.ings) && Array.isArray(o.steps)) { st[r.id] = { ings: o.ings.map(String), steps: o.steps.map(String) }; trSet('d', st); }
+  } catch (e) { console.warn('detail translate failed', e); }
+  const b2 = $('rd-' + s); if (b2 && cur[s] === r) b2.innerHTML = detailHtml(r);
+}
+function renderMenu2() {
+  const u = appState.currentUser, tab = $('tab-menu');
+  if (!u || !u.targets || !tab) return;
+  if (!/^https?:\/\//i.test(RECIPE_API)) { tab.innerHTML = shell('', '<p class="nf-empty">' + ml('setup') + '</p>'); return; }
+  const key = keyNow();
+  if (data && dataKey === key) { paint(); return; }
+  if (err && errKey === key) {
+    tab.innerHTML = shell('', '<p class="nf-empty">' + (err === 'quota' ? ml('quota') : ml('fail')) + '</p><div style="text-align:center"><button type="button" class="nf-btn" data-retry>' + ml('retry') + '</button></div>');
+    return;
+  }
+  if (busy) return;
+  busy = true; err = '';
+  tab.innerHTML = shell('', '<p class="nf-empty"><i class="fa-solid fa-circle-notch animate-spin"></i> ' + ml('load') + '</p>');
+  loadWeek().then(d => { data = d; dataKey = key; }).catch(e => { err = (e && e.message) || 'x'; errKey = key; console.warn('menu load failed', e); }).finally(() => { busy = false; if (menuVisible()) renderMenu2(); });
+}
+const menuVisible = () => { const t = $('tab-menu'); return t && !t.classList.contains('hidden'); };
+(function () {
+  const t = $('tab-menu'); if (!t) return;
+  t.addEventListener('click', e => {
+    const sm = e.target.closest('summary[data-rk]'); if (sm) { translateDetail(sm.dataset.rk); return; }
+    const d = e.target.closest('[data-md]'), a = e.target.closest('[data-ma]'), r = e.target.closest('[data-mr]'), rt = e.target.closest('[data-retry]');
+    if (d) { sel = +d.dataset.md; paint(); }
+    else if (r) { if (busy) return; shuf++; data = null; err = ''; renderMenu2(); }
+    else if (rt) { err = ''; renderMenu2(); }
+    else if (a) { const m = cur[a.dataset.ma]; if (m) addMealToDailyLog((trGet('t')[m.id] || m.title), m.cal, m.p, m.c, m.f); }
+  });
+})();
+
+/* =====================================================
+   3) MƏŞQ PROQRAMI (gün sayı + əhval + məkan)
+   ===================================================== */
+const EXS = {
+  gym: {
+    chest: 'Barbell Bench Press|h,Incline Dumbbell Press|h,Weighted Dips|h,Dumbbell Bench Press|m,Cable Fly|m,Incline Machine Press|m,Machine Chest Press|l,Pec Deck|l,Push-ups|l',
+    back: 'Barbell Row|h,Pull-ups|h,Deadlift|h,Lat Pulldown|m,Seated Cable Row|m,One-arm Dumbbell Row|m,Machine Row|l,Straight-arm Pulldown|l,Face Pull|l',
+    legs: 'Barbell Squat|h,Romanian Deadlift|h,Bulgarian Split Squat|h,Leg Press|m,Walking Lunges|m,Hip Thrust|m,Goblet Squat|l,Leg Curl|l,Leg Extension|l,Standing Calf Raise|l',
+    shoulders: 'Overhead Press|h,Push Press|h,Dumbbell Shoulder Press|m,Arnold Press|m,Barbell Shrug|m,Lateral Raise|l,Rear Delt Fly|l,Machine Shoulder Press|l,Cable Lateral Raise|l',
+    arms: 'Close-grip Bench Press|h,Barbell Curl|m,Skull Crusher|m,Incline Dumbbell Curl|m,Overhead Triceps Extension|m,Hammer Curl|l,Triceps Pushdown|l,Preacher Curl|l,Cable Curl|l',
+    core: 'Ab Wheel Rollout|h,Hanging Leg Raise|h,Cable Crunch|m,Russian Twist|m,Plank|l,Dead Bug|l,Side Plank|l',
+    cardio: 'Treadmill Sprint Intervals|h,Rowing Machine Intervals|h,Battle Ropes|h,Jump Rope|m,Air Bike|m,Stationary Bike|l,Incline Treadmill Walk|l,Elliptical|l'
+  },
+  home: {
+    chest: 'Diamond Push-ups|h,Decline Push-ups|h,Archer Push-ups|h,Push-ups|m,Wide Push-ups|m,Incline Push-ups|l,Knee Push-ups|l',
+    back: 'Inverted Table Row|h,Backpack Row|m,Towel Door Row|m,Superman|l,Reverse Snow Angels|l,Prone Y-T-W Raise|l',
+    legs: 'Jump Squat|h,Bulgarian Split Squat|h,Assisted Pistol Squat|h,Lunges|m,Step-ups|m,Single-leg Glute Bridge|m,Bodyweight Squat|l,Glute Bridge|l,Wall Sit|l,Calf Raises|l',
+    shoulders: 'Pike Push-ups|h,Wall Handstand Hold|h,Backpack Overhead Press|m,Plank Shoulder Taps|l,Bottle Lateral Raise|l,Arm Circles|l',
+    arms: 'Close-grip Push-ups|m,Bench Dips|m,Chair Dips|m,Backpack Curl|l,Towel Isometric Curl|l,Triceps Kickback (bottle)|l',
+    core: 'V-ups|h,Hollow Hold|h,Mountain Climbers|m,Leg Raises|m,Bicycle Crunch|l,Plank|l,Dead Bug|l',
+    cardio: 'Burpees|h,High Knees|m,Skater Jumps|m,Shadow Boxing|m,Jumping Jacks|l,Brisk Walk in Place|l'
+  },
+  outdoor: {
+    chest: 'Parallel Bar Dips|h,Archer Push-ups|h,Decline Push-ups (bench)|h,Push-ups|m,Wide Push-ups|m,Incline Push-ups (bench)|l',
+    back: 'Pull-ups|h,Chin-ups|h,Negative Pull-ups|h,Australian Row (low bar)|m,Scapular Pulls|l,Superman|l',
+    legs: 'Box Jumps|h,Bulgarian Split Squat (bench)|h,Sprint Intervals|h,Step-ups|m,Walking Lunges|m,Bodyweight Squat|l,Hill Walk|l,Calf Raises|l',
+    shoulders: 'Pike Push-ups (bench)|h,Pseudo Planche Push-ups|h,Dive Bomber Push-ups|m,Bear Crawl|m,Plank Shoulder Taps|l,Arm Circles|l',
+    arms: 'Chin-ups (close grip)|h,Bench Dips|m,Diamond Push-ups|m,Australian Curl|m,Bar Hang|l,Triceps Bench Extension|l',
+    core: 'Hanging Leg Raise|h,Hanging Knee Raise|m,Mountain Climbers|m,Leg Raises|m,Plank|l,Side Plank|l',
+    cardio: 'Hill Sprints|h,Interval Run|h,Stair Run|m,Jump Rope|m,Jogging|l,Brisk Walk|l'
+  }
+};
+const parseEx = s => { const [n, l] = s.split('|'); return { n, l }; };
+const GR = { full: ['legs', 'chest', 'back', 'shoulders', 'core'], upper: ['chest', 'back', 'shoulders', 'arms'], lower: ['legs', 'core'], push: ['chest', 'shoulders', 'arms'], pull: ['back', 'arms', 'core'], legs: ['legs', 'core'], chestTri: ['chest', 'arms'], backBi: ['back', 'arms'], shCore: ['shoulders', 'core'], arms: ['arms', 'core'], rec: ['cardio', 'core'] };
+const SPLIT = { 1: ['full'], 2: ['upper', 'lower'], 3: ['push', 'pull', 'legs'], 4: ['chestTri', 'backBi', 'legs', 'shCore'], 5: ['chestTri', 'backBi', 'legs', 'shCore', 'arms'], 6: ['push', 'pull', 'legs', 'push', 'pull', 'legs'], 7: ['push', 'pull', 'legs', 'push', 'pull', 'legs', 'rec'] };
+const RANK = { high: { h: 0, m: 1, l: 2 }, normal: { h: 0, m: 0, l: 1 }, low: { l: 0, m: 1, h: 2 }, stress: { m: 0, l: 1, h: 2 } };
+const WL = {
+  AZ: {
+    day: i => i + '-ci gün', min: 'dəq', sec: 'san', rest: 'İstirahət', wu: 'Isınma', cd: 'Soyuma', dur: 'təxmini',
+    days: i => i + ' gün/həftə',
+    lv: { h: 'Ağır', m: 'Orta', l: 'Yüngül' },
+    mood: { high: ['⚡ Yüksək enerji', 'Ağır əsas hərəkətlər, çox set, uzun istirahət. Hədəf: RPE 8-9.'], normal: ['⚖️ Normal gün', 'Balanslı həcm və orta çəkilər. Hədəf: RPE 7.'], low: ['🧘 Yorğun gün', 'Ağır hərəkətlər çıxarıldı. Yüngül variantlar, az həcm, qısa istirahət. Hədəf: RPE 5-6.'], stress: ['🔥 Stres atma', 'Sürətli temp, qısa istirahət və sonda kardio/HIIT finişeri. Hədəf: RPE 7-8.'] },
+    wuT: { low: '5 dəq yüngül gəzinti + oynaq mobilliyi', def: '5-8 dəq yüngül kardio + dinamik açılma' }, cdT: { low: '10 dəq uzanma və dərin nəfəs', def: '5 dəq uzanma' },
+    loc: { gym: 'İdman zalı', home: 'Ev', outdoor: 'Açıq hava' },
+    g: { chest: 'Sinə', back: 'Kürək', legs: 'Ayaq', shoulders: 'Çiyin', arms: 'Qol', core: 'Qarın', cardio: 'Kardio' },
+    title: { full: 'Bütün bədən', upper: 'Üst bədən', lower: 'Alt bədən', push: 'İtələmə: Sinə · Çiyin · Triceps', pull: 'Çəkmə: Kürək · Biceps', legs: 'Ayaq & Qarın', chestTri: 'Sinə & Triceps', backBi: 'Kürək & Biceps', shCore: 'Çiyin & Qarın', arms: 'Qollar & Qarın', rec: 'Aktiv bərpa & Kardio' },
+    cardio: { high: '6 × 30 san sprint + 60 san yavaş', normal: '12-15 dəq orta temp', low: '15-20 dəq yüngül gəzinti / velo', stress: '8 × 40 san iş / 20 san istirahət (HIIT)' },
+    core: { high: '4 × 12-15 / 45 san', normal: '3 × 12-15 / 40 san', low: '2 × 30 san (yüngül)', stress: '3 × 20 təkrar' },
+    toast: 'Məşq proqramı yeniləndi'
+  },
+  EN: {
+    day: i => 'Day ' + i, min: 'min', sec: 'sec', rest: 'Rest', wu: 'Warm-up', cd: 'Cool-down', dur: 'approx.',
+    days: i => i + ' days/week',
+    lv: { h: 'Heavy', m: 'Medium', l: 'Light' },
+    mood: { high: ['⚡ High energy', 'Heavy compound lifts, more sets, long rest. Target: RPE 8-9.'], normal: ['⚖️ Normal day', 'Balanced volume and moderate loads. Target: RPE 7.'], low: ['🧘 Tired day', 'Heavy lifts removed. Light variations, low volume, short rest. Target: RPE 5-6.'], stress: ['🔥 Stress relief', 'Fast tempo, short rest and a cardio/HIIT finisher. Target: RPE 7-8.'] },
+    wuT: { low: '5 min easy walk + joint mobility', def: '5-8 min light cardio + dynamic stretches' }, cdT: { low: '10 min stretching and deep breathing', def: '5 min stretching' },
+    loc: { gym: 'Gym', home: 'Home', outdoor: 'Outdoor' },
+    g: { chest: 'Chest', back: 'Back', legs: 'Legs', shoulders: 'Shoulders', arms: 'Arms', core: 'Core', cardio: 'Cardio' },
+    title: { full: 'Full body', upper: 'Upper body', lower: 'Lower body', push: 'Push: Chest · Shoulders · Triceps', pull: 'Pull: Back · Biceps', legs: 'Legs & Core', chestTri: 'Chest & Triceps', backBi: 'Back & Biceps', shCore: 'Shoulders & Core', arms: 'Arms & Core', rec: 'Active recovery & Cardio' },
+    cardio: { high: '6 × 30 sec sprint + 60 sec easy', normal: '12-15 min moderate pace', low: '15-20 min easy walk / bike', stress: '8 × 40 sec work / 20 sec rest (HIIT)' },
+    core: { high: '4 × 12-15 / 45 sec', normal: '3 × 12-15 / 40 sec', low: '2 × 30 sec (easy)', stress: '3 × 20 reps' },
+    toast: 'Workout program updated'
+  },
+  RU: {
+    day: i => 'День ' + i, min: 'мин', sec: 'сек', rest: 'Отдых', wu: 'Разминка', cd: 'Заминка', dur: 'примерно',
+    days: i => i + ' дн./нед.',
+    lv: { h: 'Тяжёлое', m: 'Среднее', l: 'Лёгкое' },
+    mood: { high: ['⚡ Много энергии', 'Тяжёлые базовые движения, больше подходов, долгий отдых. Цель: RPE 8-9.'], normal: ['⚖️ Обычный день', 'Сбалансированный объём, средние веса. Цель: RPE 7.'], low: ['🧘 Усталость', 'Тяжёлые движения убраны. Лёгкие варианты, малый объём, короткий отдых. Цель: RPE 5-6.'], stress: ['🔥 Сброс стресса', 'Быстрый темп, короткий отдых и кардио/HIIT в конце. Цель: RPE 7-8.'] },
+    wuT: { low: '5 мин лёгкой ходьбы + мобильность суставов', def: '5-8 мин лёгкого кардио + динамическая растяжка' }, cdT: { low: '10 мин растяжки и глубокое дыхание', def: '5 мин растяжки' },
+    loc: { gym: 'Зал', home: 'Дом', outdoor: 'Улица' },
+    g: { chest: 'Грудь', back: 'Спина', legs: 'Ноги', shoulders: 'Плечи', arms: 'Руки', core: 'Пресс', cardio: 'Кардио' },
+    title: { full: 'Всё тело', upper: 'Верх тела', lower: 'Низ тела', push: 'Жим: Грудь · Плечи · Трицепс', pull: 'Тяга: Спина · Бицепс', legs: 'Ноги и Пресс', chestTri: 'Грудь и Трицепс', backBi: 'Спина и Бицепс', shCore: 'Плечи и Пресс', arms: 'Руки и Пресс', rec: 'Активное восстановление и Кардио' },
+    cardio: { high: '6 × 30 сек спринт + 60 сек медленно', normal: '12-15 мин средним темпом', low: '15-20 мин лёгкая ходьба / велосипед', stress: '8 × 40 сек работа / 20 сек отдых (HIIT)' },
+    core: { high: '4 × 12-15 / 45 сек', normal: '3 × 12-15 / 40 сек', low: '2 × 30 сек (легко)', stress: '3 × 20 повторений' },
+    toast: 'Программа тренировок обновлена'
+  }
+};
+const SETS_G = { high: { h: '4 × 5-8', m: '4 × 8-10', l: '3 × 12-15' }, normal: { h: '4 × 8-10', m: '3 × 10-12', l: '3 × 12-15' }, low: { h: '3 × 12-15', m: '3 × 12-15', l: '3 × 12-15' }, stress: { h: '3 × 15', m: '3 × 15-20', l: '3 × 20' } };
+const SETS_B = { high: { h: '4 × 8-12', m: '4 × 15-20', l: '3 × 20' }, normal: { h: '4 × 6-10', m: '3 × 12-15', l: '3 × 15-20' }, low: { h: '2 × 10-12', m: '3 × 12-15', l: '3 × 12-15' }, stress: { h: '3 × 15', m: '3 × 20', l: '3 × 25' } };
+const REST = { high: { h: 120, m: 90, l: 60 }, normal: { h: 90, m: 75, l: 60 }, low: { h: 45, m: 45, l: 45 }, stress: { h: 40, m: 30, l: 30 } };
+function pickDay(groups, n, mood, loc, r) {
+  const pools = {}, out = [];
+  groups.forEach(g => {
+    if (pools[g]) return;
+    let a = shuffle((EXS[loc][g] || '').split(',').filter(Boolean).map(parseEx), r);
+    if (mood === 'low') a = a.filter(x => x.l !== 'h');
+    const rk = (g === 'cardio' && mood === 'stress') ? { h: 0, m: 1, l: 2 } : RANK[mood];
+    a.sort((x, y) => rk[x.l] - rk[y.l]);
+    pools[g] = a;
+  });
+  for (let i = 0; out.length < n && i < n * 4; i++) {
+    const g = groups[i % groups.length], x = pools[g].shift();
+    if (x) out.push({ g, n: x.n, l: x.l });
+  }
+  return out;
+}
+function renderWorkout() {
+  const u = appState.currentUser, box = $('workout-split-grid');
+  if (!u || !box) return;
+  const L = WL[lang()] || WL.AZ;
+  const mood = ($('workout-mood-select') || {}).value || 'high', loc = ($('workout-location-select') || {}).value || 'gym';
+  const days = Math.min(7, Math.max(1, parseInt(u.workoutDays) || 3)), seed = appState.workoutSeed || 0;
+  const seen = {}, bw = loc !== 'gym';
+  const cards = SPLIT[days].map((key, i) => {
+    seen[key] = (seen[key] || 0) + 1;
+    const r = rng(hash(u.email + '|' + seed + '|' + loc + '|' + i)), rec = key === 'rec', m = rec ? 'low' : mood;
+    let n = { high: 5, normal: 4, low: 3, stress: 3 }[m] + (key === 'full' ? 2 : 0);
+    if (rec) n = 4;
+    const items = pickDay(GR[key], n, m, loc, r);
+    if (!rec && m === 'stress') pickDay(['cardio'], 2, m, loc, r).forEach(x => items.push(x));
+    if (!rec && m === 'low') pickDay(['cardio'], 1, m, loc, r).forEach(x => items.push(x));
+    const rows = items.map(x => {
+      let sets, rest = '';
+      if (x.g === 'cardio') sets = L.cardio[m];
+      else if (x.g === 'core') { sets = L.core[m]; rest = REST[m].l + ' ' + L.sec; }
+      else { sets = (bw ? SETS_B : SETS_G)[m][x.l]; rest = REST[m][x.l] + ' ' + L.sec; }
+      return '<div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">' +
+        '<div class="flex justify-between items-start gap-2 mb-1"><strong class="text-xs text-slate-800 dark:text-slate-200">' + esc(x.n) + '</strong><span class="wk-badge wk-' + x.l + '">' + L.lv[x.l] + '</span></div>' +
+        '<div class="flex justify-between items-center gap-2 text-[11px]"><span class="font-extrabold text-amber-600 dark:text-amber-400">' + esc(sets) + '</span>' +
+        '<span class="text-slate-400">' + L.g[x.g] + (rest ? ' · ' + L.rest + ': ' + rest : '') + '</span></div></div>';
+    }).join('');
+    const dur = items.length * 7 + 10 + (m === 'low' ? 5 : 0);
+    return '<div class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-3xl border border-slate-200 dark:border-slate-700/80">' +
+      '<div class="flex items-center space-x-2.5 mb-3"><span class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-extrabold text-xs shadow">' + (i + 1) + '</span>' +
+      '<div class="min-w-0"><h4 class="font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm break-words">' + L.day(i + 1) + ': ' + L.title[key] + (seen[key] > 1 ? ' II' : '') + '</h4>' +
+      '<span class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">' + L.dur + ' ' + dur + ' ' + L.min + '</span></div></div>' +
+      '<div class="space-y-2">' + rows + '</div></div>';
+  }).join('');
+  const M = L.mood[mood], wu = mood === 'low' ? L.wuT.low : L.wuT.def, cd = mood === 'low' ? L.cdT.low : L.cdT.def;
+  box.innerHTML = '<div class="md:col-span-2 p-4 rounded-2xl border border-amber-300/60 dark:border-amber-700/50 bg-amber-50/60 dark:bg-amber-900/10">' +
+    '<div class="flex flex-wrap items-center justify-between gap-2 mb-1"><h4 class="text-sm font-extrabold text-slate-800 dark:text-slate-100">' + M[0] + '</h4>' +
+    '<div class="flex gap-1.5 text-[11px] font-bold"><span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">' + L.days(days) + '</span><span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">' + L.loc[loc] + '</span></div></div>' +
+    '<p class="text-xs text-slate-600 dark:text-slate-300">' + M[1] + '</p>' +
+    '<p class="text-[11px] text-slate-500 mt-2">🔥 ' + L.wu + ': ' + wu + ' &nbsp;·&nbsp; 🧊 ' + L.cd + ': ' + cd + '</p></div>' + cards;
+}
+generateCustomWorkoutProgram = renderWorkout;
+regenerateWorkout = function () {
+  appState.workoutSeed = (appState.workoutSeed || 0) + 1;
+  renderWorkout();
+  showToast((WL[lang()] || WL.AZ).toast, 'success');
+};
+
+/* ---------- Qoşulmalar ---------- */
+const _st = switchTab;
+switchTab = function (id) { _st(id); if (id === 'menu') { try { renderMenu2(); } catch (e) { console.warn(e); } } };
+const _sl = setLanguage;
+setLanguage = function (l) { _sl(l); try { if (menuVisible()) renderMenu2(); renderWorkout(); } catch (e) { console.warn(e); } };
+const _im = initMainApp;
+initMainApp = function () { _im(); try { renderWorkout(); if (menuVisible()) renderMenu2(); } catch (e) { console.warn(e); } };
+try { if (appState.currentUser) { renderWorkout(); if (menuVisible()) renderMenu2(); } } catch (e) {}
+})();
+</script>
 
 </body>
 </html>
