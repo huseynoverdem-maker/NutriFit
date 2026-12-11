@@ -5274,37 +5274,40 @@ try { if (appState.currentUser) { renderWorkout(); if (menuVisible()) renderMenu
 
 <!-- ======= NutriFit v5: bunu index.html-də ƏN SON </body> teqindən ƏVVƏL (FIX v4 blokunun altına) yapışdır ======= -->
 <style>
-/* ---------- 1) Giriş / Qeydiyyat oxunaqlığı ---------- */
-#auth-modal .bg-transparent{width:100%;max-width:32rem!important;padding:8px 4px}
-#auth-modal h2{font-size:30px!important;line-height:1.2;letter-spacing:-.01em}
-#auth-modal [data-i18n="auth_subtitle"]{font-size:14.5px!important;line-height:1.5;color:rgb(var(--slate-500))!important;margin-top:8px!important}
-#auth-modal #auth-tab-login,#auth-modal #auth-tab-signup{font-size:15px!important;padding:12px 8px!important;border-radius:12px!important}
-#auth-modal label{font-size:14px!important;font-weight:700!important;margin-bottom:7px!important;color:rgb(var(--slate-700))!important}
+/* ---------- 1) Giriş / Qeydiyyat oxunaqlığı (yığcam) ---------- */
+#auth-modal .bg-transparent{width:100%;max-width:25rem!important;padding:4px}
+#auth-modal h2{font-size:24px!important;line-height:1.2}
+#auth-modal [data-i18n="auth_subtitle"]{font-size:13px!important;line-height:1.45;color:rgb(var(--slate-500))!important;margin-top:6px!important}
+#auth-modal #auth-tab-login,#auth-modal #auth-tab-signup{font-size:14px!important;padding:9px 8px!important;border-radius:10px!important}
+#auth-modal label{font-size:13px!important;font-weight:700!important;margin-bottom:5px!important;color:rgb(var(--slate-700))!important}
 html.dark #auth-modal label{color:rgb(var(--slate-300))!important}
-#auth-modal input,#auth-modal select{font-size:16px!important;line-height:1.3;padding:13px 15px!important;border-radius:14px!important;border:1.5px solid rgb(var(--slate-300))!important;background:#fff!important;color:rgb(var(--slate-900))!important}
-html.dark #auth-modal input,html.dark #auth-modal select{background:rgb(var(--slate-800))!important;border-color:rgb(var(--slate-600))!important;color:#f1f3fb!important}
+#auth-modal input,#auth-modal select:not(#auth-lang){font-size:14px!important;line-height:1.3;padding:10px 12px!important;border-radius:12px!important;border:1.5px solid rgb(var(--slate-300))!important;background:#fff!important;color:rgb(var(--slate-900))!important}
+html.dark #auth-modal input,html.dark #auth-modal select:not(#auth-lang){background:rgb(var(--slate-800))!important;border-color:rgb(var(--slate-600))!important;color:#f1f3fb!important}
 #auth-modal input::placeholder{color:rgb(var(--slate-400));opacity:1}
-#auth-modal input:focus,#auth-modal select:focus{border-color:rgb(var(--emerald-500))!important;box-shadow:0 0 0 4px rgba(139,92,246,.18)!important}
-#auth-modal form.space-y-4>*+*{margin-top:18px!important}
-#auth-modal form.space-y-3>*+*{margin-top:16px!important}
-#auth-modal button[type=submit]{font-size:16px!important;padding:15px!important;border-radius:14px!important;font-weight:800!important}
-#auth-modal #login-error-msg,#auth-modal #signup-error-msg{font-size:14px!important;padding:12px 14px!important;line-height:1.4}
-#ft-forgot-link{font-size:14px!important;padding:6px}
+#auth-modal input:focus,#auth-modal select:not(#auth-lang):focus{border-color:rgb(var(--emerald-500))!important;box-shadow:0 0 0 3px rgba(139,92,246,.18)!important}
+#auth-modal form.space-y-4>*+*{margin-top:13px!important}
+#auth-modal form.space-y-3>*+*{margin-top:11px!important}
+#auth-modal button[type=submit]{font-size:14.5px!important;padding:12px!important;border-radius:12px!important;font-weight:800!important}
+#auth-modal #login-error-msg,#auth-modal #signup-error-msg{font-size:13px!important;padding:10px 12px!important;line-height:1.4}
+#ft-forgot-link{font-size:13px!important;padding:4px}
 #form-signup{max-height:none!important;overflow:visible!important}
+/* yuxarı sağdakı dil seçimi pozulmasın */
+#auth-top select#auth-lang{height:36px!important;width:auto!important;padding:0 12px!important;font-size:12px!important;font-weight:700!important;border-radius:12px!important;border:1px solid rgba(148,163,184,.35)!important;background:rgba(255,255,255,.85)!important;color:#1e2440!important;box-shadow:none!important}
+html.dark #auth-top select#auth-lang{background:rgba(27,30,54,.85)!important;color:#e6e9f7!important}
 
 /* ---------- 2) Əlaqə dropdown ---------- */
 .ct-wrap{position:relative;display:inline-flex}
 #at-contact::after{content:"▾";margin-left:6px;font-size:11px;display:inline-block;transition:transform .2s}
 #at-contact.ct-open::after{transform:rotate(180deg)}
-#ct-dd{position:absolute;top:46px;right:0;width:290px;padding:10px;border-radius:18px;background:#fff;color:#1e2440;border:1px solid rgb(var(--slate-200));box-shadow:0 20px 50px -12px rgba(40,20,100,.4);opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:.2s;z-index:20}
+#ct-dd{position:absolute;top:46px;right:0;width:min(340px,92vw);padding:10px;border-radius:18px;background:#fff;color:#1e2440;border:1px solid rgb(var(--slate-200));box-shadow:0 20px 50px -12px rgba(40,20,100,.4);opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:.2s;z-index:20}
 html.dark #ct-dd{background:rgb(var(--slate-900));color:#e6e9f7;border-color:rgb(var(--slate-700))}
 #ct-dd.open{opacity:1;transform:none;pointer-events:auto}
 .ct-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px}
 .ct-row:hover{background:rgb(var(--emerald-50))}html.dark .ct-row:hover{background:rgba(139,92,246,.16)}
-.ct-row a{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:inherit;text-decoration:none}
+.ct-row a{display:flex;align-items:center;gap:12px;flex:1;min-width:0;overflow:hidden;color:inherit;text-decoration:none}
 .ct-ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-600)));font-size:15px}
 .ct-row small{display:block;font-size:11.5px;opacity:.65;font-weight:600}
-.ct-row b{display:block;font-size:14px;font-weight:800;word-break:break-all}
+.ct-row b{display:block;font-size:13.5px;font-weight:800;white-space:nowrap}
 .ct-cp{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;background:rgb(var(--slate-100));color:rgb(var(--slate-600))}
 html.dark .ct-cp{background:rgb(var(--slate-800));color:rgb(var(--slate-300))}
 .ct-cp:hover{background:rgb(var(--emerald-600));color:#fff}
@@ -5704,14 +5707,14 @@ function buildHint() {
    D) KEÇMİŞ GÜNƏ YEMƏK ƏLAVƏ ETMƏ (kalkulyator + menyu)
    ===================================================== */
 const DT = {
-  AZ: { lab: 'Hansı günə əlavə olunsun?', today: 'Bu gün', yest: 'Dünən', added: d => d + ' tarixinə əlavə edildi', legacy: 'Əvvəlki qeydlər', addTo: d => d + ' tarixinə əlavə et' },
-  EN: { lab: 'Which day should it be added to?', today: 'Today', yest: 'Yesterday', added: d => 'Added to ' + d, legacy: 'Earlier entries', addTo: d => 'Add to ' + d },
-  RU: { lab: 'В какой день добавить?', today: 'Сегодня', yest: 'Вчера', added: d => 'Добавлено на ' + d, legacy: 'Прежние записи', addTo: d => 'Добавить на ' + d }
+  AZ: { lab: 'Hansı günə əlavə olunsun? (maks. 7 gün əvvələ)', today: 'Bu gün', yest: 'Dünən', added: d => d + ' tarixinə əlavə edildi', legacy: 'Əvvəlki qeydlər', addTo: d => d + ' tarixinə əlavə et' },
+  EN: { lab: 'Which day? (up to 7 days back)', today: 'Today', yest: 'Yesterday', added: d => 'Added to ' + d, legacy: 'Earlier entries', addTo: d => 'Add to ' + d },
+  RU: { lab: 'В какой день? (до 7 дней назад)', today: 'Сегодня', yest: 'Вчера', added: d => 'Добавлено на ' + d, legacy: 'Прежние записи', addTo: d => 'Добавить на ' + d }
 };
 const dfmt = d => d.toLocaleDateString(LOC[lang()] || 'az', { weekday: 'short', day: 'numeric', month: 'short' });
 function dateList() {
-  const cut = monday(new Date()); cut.setDate(cut.getDate() - 21);
   const now = new Date(); now.setHours(0, 0, 0, 0);
+  const cut = new Date(now); cut.setDate(cut.getDate() - 7); // maksimum 1 həftə geriyə
   const out = [];
   for (let d = new Date(now); d >= cut; d.setDate(d.getDate() - 1)) out.push(new Date(d));
   return out;
@@ -5853,7 +5856,7 @@ window.renderWeeklyHistory = function () {
         body = '<div class="flex justify-between text-sm font-bold mb-1"><span>' + L.tot + '</span><span class="text-emerald-600">' + e.cal + ' / ' + e.target + ' ' + L.kcal + '</span></div>' + macro + '<div class="space-y-2">' + list + '</div>';
       }
       panel = '<div class="mt-4 p-4 rounded-2xl border border-teal-300/60 dark:border-teal-700/50 bg-teal-50/40 dark:bg-teal-900/10"><h4 class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-2">' + esc(head) + '</h4>' + body +
-        '<button type="button" data-addday="' + selDay + '" class="mt-3 w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white"><i class="fa-solid fa-plus mr-1"></i>' + L.add + '</button></div>';
+        (Math.round((new Date(today + 'T00:00:00') - dt) / 864e5) <= 7 ? '<button type="button" data-addday="' + selDay + '" class="mt-3 w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white"><i class="fa-solid fa-plus mr-1"></i>' + L.add + '</button>' : '') + '</div>';
     }
     if (w === 0) {
       html += '<div class="wh-wk cur"><div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><span class="text-sm font-extrabold text-slate-800 dark:text-slate-100">' + L.now + '</span> ' + range + '</div><div class="text-xs">' + stats + '</div></div>' +
