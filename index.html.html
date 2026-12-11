@@ -5871,6 +5871,74 @@ window.renderWeeklyHistory = function () {
 };
 
 /* =====================================================
+   F) Həftəlik menyudakı yeməyi Community-də paylaş
+   ===================================================== */
+const SH = {
+  AZ: { btn: 'Community-də paylaş', title: 'Reseptini paylaş', note: 'Qeyd (istəyə bağlı)…', hint: 'Paylaşımda adın, yaşın, profil şəklin və resept görünəcək.', go: 'Paylaş', ok: 'Paylaşıldı!', err: 'Paylaşmaq alınmadı', login: 'Yenidən daxil ol və cəhd et', ing: 'Tərkib' },
+  EN: { btn: 'Share to Community', title: 'Share your recipe', note: 'Note (optional)…', hint: 'Your name, age, profile photo and the recipe will be visible.', go: 'Share', ok: 'Shared!', err: 'Could not share', login: 'Sign in again and retry', ing: 'Ingredients' },
+  RU: { btn: 'Поделиться в сообществе', title: 'Поделитесь рецептом', note: 'Заметка (необязательно)…', hint: 'Будут видны имя, возраст, фото профиля и рецепт.', go: 'Опубликовать', ok: 'Опубликовано!', err: 'Не удалось поделиться', login: 'Войдите заново и повторите', ing: 'Состав' }
+};
+function readMeal(art) {
+  const num = t => (parseFloat(String(t).replace(',', '.')) || 0);
+  const title = ((art.querySelector('.nf-mh h4') || {}).textContent || '').trim();
+  const cal = Math.round(num(((art.querySelector('.nf-mh > b') || {}).textContent || '').replace(/[^\d.,]/g, '')));
+  const ptxt = ((art.querySelector(':scope > p') || {}).textContent || '');
+  const m = /P\s*([\d.,]+)\s*g\s*·\s*C\s*([\d.,]+)\s*g\s*·\s*F\s*([\d.,]+)\s*g/.exec(ptxt) || [];
+  const ings = [...art.querySelectorAll('details ul li')].map(li => li.textContent.replace(/^\s*•\s*/, '').trim()).filter(Boolean);
+  const steps = [...art.querySelectorAll('details ol li')].map(li => li.textContent.replace(/^\s*\d+\.\s*/, '').trim()).filter(Boolean);
+  return { title, cal, prot: num(m[1]), carb: num(m[2]), fat: num(m[3]), ings, steps };
+}
+function openMenuShare(art) {
+  const S = SH[lang()] || SH.AZ, r = readMeal(art);
+  if (!r.title) return;
+  const o = document.createElement('div'); o.className = 'nf-ov';
+  o.innerHTML = '<div class="nf-mod"><button type="button" class="nf-x" aria-label="close">✕</button><h3>' + S.title + '</h3>' +
+    '<input id="ms-t" maxlength="80" value="' + esc(r.title) + '"><textarea id="ms-n" rows="3" maxlength="400" placeholder="' + S.note + '"></textarea>' +
+    '<p>' + S.hint + '</p><button type="button" id="ms-go" class="nf-btn">' + S.go + '</button><div id="ms-s"></div></div>';
+  o.addEventListener('mousedown', e => { if (e.target === o || e.target.closest('.nf-x')) o.remove(); });
+  document.body.appendChild(o);
+  $('ms-go').onclick = async () => {
+    const u = appState.currentUser, token = localStorage.getItem('nutrifit_cloud_token') || '', b = $('ms-go'), st = $('ms-s');
+    st.className = ''; st.textContent = '';
+    if (!u || !token) { st.className = 'bad'; st.textContent = S.login; return; }
+    const stepsAll = (r.ings.length ? [S.ing + ': ' + r.ings.join(', ').slice(0, 700)] : []).concat(r.steps.map(x => x.slice(0, 500)));
+    const data = {
+      ingredients: [{ name: r.title.slice(0, 80), grams: 0, cal: r.cal, prot: r.prot, carb: r.carb, fat: r.fat }],
+      total: { cal: r.cal, prot: r.prot, carb: r.carb, fat: r.fat },
+      steps: stepsAll.slice(0, 20), notes: $('ms-n').value.trim()
+    };
+    b.disabled = true;
+    try {
+      await cloudCall('/community/post', { email: u.email.toLowerCase(), token, title: $('ms-t').value.trim() || r.title, kind: 'fridge', data });
+      o.remove(); showToast(S.ok, 'success'); switchTab('community');
+    } catch (e) {
+      st.className = 'bad';
+      st.textContent = (e.status === 401 ? S.login : S.err) + (e.code ? ' (' + e.code + ')' : '');
+      b.disabled = false;
+    }
+  };
+}
+(function () {
+  const mt = $('tab-menu'); if (!mt) return;
+  const addBtns = () => {
+    const S = SH[lang()] || SH.AZ;
+    mt.querySelectorAll('article.nf-meal').forEach(a => {
+      const ex = a.querySelector('[data-nfshare]');
+      if (ex) { if (ex.dataset.l !== lang()) { ex.dataset.l = lang(); ex.innerHTML = '<i class="fa-solid fa-share-nodes"></i> ' + S.btn; } return; }
+      const add = a.querySelector('[data-ma]'); if (!add) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'nf-btn ghost'; b.dataset.nfshare = '1'; b.dataset.l = lang();
+      b.style.marginTop = '0';
+      b.innerHTML = '<i class="fa-solid fa-share-nodes"></i> ' + S.btn;
+      add.insertAdjacentElement('afterend', b);
+    });
+  };
+  new MutationObserver(addBtns).observe(mt, { childList: true, subtree: true });
+  mt.addEventListener('click', e => { const b = e.target.closest('[data-nfshare]'); if (b) openMenuShare(b.closest('article')); });
+  addBtns();
+})();
+
+/* =====================================================
    Qoşulmalar
    ===================================================== */
 const _st = switchTab;
@@ -5886,7 +5954,7 @@ setLanguage = function (l) {
 const _lo = handleLogout;
 handleLogout = function () { selDay = null; _lo(); };
 
-buildContact();
+buildContact();A
 const ab = $('at-about'); if (ab) ab.onclick = () => openAbout2(false);
 try { buildDateSel(); buildHint(); if (appState.currentUser) renderWeeklyHistory(); } catch (e) { console.warn(e); }
 })();
