@@ -5272,6 +5272,622 @@ try { if (appState.currentUser) { renderWorkout(); if (menuVisible()) renderMenu
 })();
 </script>
 
+<!-- ======= NutriFit v5: bunu index.html-də ƏN SON </body> teqindən ƏVVƏL (FIX v4 blokunun altına) yapışdır ======= -->
+<style>
+/* ---------- 1) Giriş / Qeydiyyat oxunaqlığı ---------- */
+#auth-modal .bg-transparent{width:100%;max-width:32rem!important;padding:8px 4px}
+#auth-modal h2{font-size:30px!important;line-height:1.2;letter-spacing:-.01em}
+#auth-modal [data-i18n="auth_subtitle"]{font-size:14.5px!important;line-height:1.5;color:rgb(var(--slate-500))!important;margin-top:8px!important}
+#auth-modal #auth-tab-login,#auth-modal #auth-tab-signup{font-size:15px!important;padding:12px 8px!important;border-radius:12px!important}
+#auth-modal label{font-size:14px!important;font-weight:700!important;margin-bottom:7px!important;color:rgb(var(--slate-700))!important}
+html.dark #auth-modal label{color:rgb(var(--slate-300))!important}
+#auth-modal input,#auth-modal select{font-size:16px!important;line-height:1.3;padding:13px 15px!important;border-radius:14px!important;border:1.5px solid rgb(var(--slate-300))!important;background:#fff!important;color:rgb(var(--slate-900))!important}
+html.dark #auth-modal input,html.dark #auth-modal select{background:rgb(var(--slate-800))!important;border-color:rgb(var(--slate-600))!important;color:#f1f3fb!important}
+#auth-modal input::placeholder{color:rgb(var(--slate-400));opacity:1}
+#auth-modal input:focus,#auth-modal select:focus{border-color:rgb(var(--emerald-500))!important;box-shadow:0 0 0 4px rgba(139,92,246,.18)!important}
+#auth-modal form.space-y-4>*+*{margin-top:18px!important}
+#auth-modal form.space-y-3>*+*{margin-top:16px!important}
+#auth-modal button[type=submit]{font-size:16px!important;padding:15px!important;border-radius:14px!important;font-weight:800!important}
+#auth-modal #login-error-msg,#auth-modal #signup-error-msg{font-size:14px!important;padding:12px 14px!important;line-height:1.4}
+#ft-forgot-link{font-size:14px!important;padding:6px}
+#form-signup{max-height:none!important;overflow:visible!important}
+
+/* ---------- 2) Əlaqə dropdown ---------- */
+.ct-wrap{position:relative;display:inline-flex}
+#at-contact::after{content:"▾";margin-left:6px;font-size:11px;display:inline-block;transition:transform .2s}
+#at-contact.ct-open::after{transform:rotate(180deg)}
+#ct-dd{position:absolute;top:46px;right:0;width:290px;padding:10px;border-radius:18px;background:#fff;color:#1e2440;border:1px solid rgb(var(--slate-200));box-shadow:0 20px 50px -12px rgba(40,20,100,.4);opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:.2s;z-index:20}
+html.dark #ct-dd{background:rgb(var(--slate-900));color:#e6e9f7;border-color:rgb(var(--slate-700))}
+#ct-dd.open{opacity:1;transform:none;pointer-events:auto}
+.ct-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px}
+.ct-row:hover{background:rgb(var(--emerald-50))}html.dark .ct-row:hover{background:rgba(139,92,246,.16)}
+.ct-row a{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:inherit;text-decoration:none}
+.ct-ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-600)));font-size:15px}
+.ct-row small{display:block;font-size:11.5px;opacity:.65;font-weight:600}
+.ct-row b{display:block;font-size:14px;font-weight:800;word-break:break-all}
+.ct-cp{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;background:rgb(var(--slate-100));color:rgb(var(--slate-600))}
+html.dark .ct-cp{background:rgb(var(--slate-800));color:rgb(var(--slate-300))}
+.ct-cp:hover{background:rgb(var(--emerald-600));color:#fff}
+
+/* ---------- 3) Haqqında səhifəsi ---------- */
+#nf-about{position:fixed;inset:0;z-index:520;overflow-y:auto;background:rgb(var(--slate-50));color:rgb(var(--slate-800));scroll-behavior:smooth}
+html.dark #nf-about{background:rgb(var(--slate-950));color:#e6e9f7}
+.ab-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;backdrop-filter:blur(14px);background:rgba(255,255,255,.75);border-bottom:1px solid rgb(var(--slate-200))}
+html.dark .ab-bar{background:rgba(16,18,36,.75);border-color:rgb(var(--slate-800))}
+.ab-bar .lg{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.ab-bar .lg i{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-500)))}
+.ab-bar select{height:36px;padding:0 10px;border-radius:10px;font-weight:700;font-size:13px;border:1px solid rgb(var(--slate-300));background:transparent;color:inherit;outline:none}
+.ab-x{height:36px;padding:0 14px;border-radius:10px;font-weight:800;font-size:13px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-600)))}
+.ab-wrap{max-width:1080px;margin:0 auto;padding:0 18px 60px}
+.ab-hero{position:relative;overflow:hidden;margin-top:22px;border-radius:32px;padding:56px 28px;text-align:center;color:#fff;background:linear-gradient(140deg,#5b21b6,#312e81 55%,#0e7490)}
+.ab-hero::before,.ab-hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(70px);opacity:.38;animation:nfOrb 9s ease-in-out infinite alternate}
+.ab-hero::before{background:#a78bfa;top:-120px;left:-100px}.ab-hero::after{background:#22d3ee;bottom:-130px;right:-90px}
+.ab-hero>*{position:relative;z-index:1}
+.ab-kick{display:inline-block;padding:7px 16px;border-radius:99px;font-size:13px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
+.ab-hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.15;margin:18px auto 0;max-width:780px}
+.ab-hero h1 em{font-style:normal;background:linear-gradient(90deg,#67e8f9,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-hero p{font-size:17px;line-height:1.65;opacity:.92;max-width:680px;margin:18px auto 0}
+.ab-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.ab-cta button{padding:14px 26px;border-radius:16px;font-size:15px;font-weight:800;cursor:pointer;border:0}
+.ab-cta .p{background:#fff;color:#4c1d95}.ab-cta .g{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.ab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media(max-width:760px){.ab-stats{grid-template-columns:repeat(2,1fr)}.ab-hero{padding:40px 18px}}
+.ab-stat{padding:20px 14px;border-radius:22px;text-align:center;background:#fff;border:1px solid rgb(var(--slate-200))}
+html.dark .ab-stat,html.dark .ab-card,html.dark .ab-step,html.dark .ab-creator{background:rgb(var(--slate-900));border-color:rgb(var(--slate-800))}
+.ab-stat b{display:block;font-size:34px;font-weight:800;background:linear-gradient(90deg,rgb(var(--emerald-600)),rgb(var(--teal-500)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-stat span{font-size:14px;font-weight:600;opacity:.75}
+.ab-h{text-align:center;margin:54px 0 24px}.ab-h h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800}.ab-h p{font-size:16px;opacity:.7;margin-top:8px}
+.ab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.ab-card{padding:24px;border-radius:24px;background:#fff;border:1px solid rgb(var(--slate-200));transition:transform .25s,box-shadow .25s;animation:nfUp .6s both}
+.ab-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px -18px rgba(124,58,237,.45)}
+.ab-card i{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;margin-bottom:16px;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-500)))}
+.ab-card h3{font-size:18px;font-weight:800;margin-bottom:8px}.ab-card p{font-size:15px;line-height:1.6;opacity:.78}
+.ab-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.ab-step{position:relative;padding:26px 22px 22px;border-radius:24px;background:#fff;border:1px solid rgb(var(--slate-200))}
+.ab-step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-600)));box-shadow:0 8px 18px -6px rgba(124,58,237,.6)}
+.ab-step h3{font-size:17px;font-weight:800;margin:6px 0}.ab-step p{font-size:15px;line-height:1.6;opacity:.78}
+.ab-creator{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:54px;padding:28px;border-radius:28px;background:#fff;border:1px solid rgb(var(--slate-200))}
+.ab-av{width:84px;height:84px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#fff;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-500)));flex:none}
+.ab-creator h3{font-size:22px;font-weight:800}.ab-creator p{font-size:15px;line-height:1.6;opacity:.8;margin-top:6px;max-width:560px}
+.ab-contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ab-contact a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;font-size:14px;font-weight:700;text-decoration:none;color:rgb(var(--emerald-700));background:rgb(var(--emerald-50));border:1px solid rgb(var(--emerald-200))}
+html.dark .ab-contact a{background:rgba(139,92,246,.16);color:rgb(var(--emerald-200));border-color:rgba(139,92,246,.3)}
+.ab-note{margin-top:26px;text-align:center;font-size:13px;opacity:.6}
+.ab-end{margin-top:40px;text-align:center}.ab-end h2{font-size:26px;font-weight:800}
+.ab-end button{margin-top:16px;padding:15px 34px;border-radius:16px;font-size:16px;font-weight:800;color:#fff;border:0;cursor:pointer;background:linear-gradient(135deg,rgb(var(--emerald-600)),rgb(var(--teal-600)));box-shadow:0 14px 30px -10px rgba(124,58,237,.7)}
+
+/* ---------- 4) Kalkulyator: tapıntı + tarix seçimi ---------- */
+.nf-hint{font-size:13px;opacity:.75;margin-top:10px}
+.nf-qchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nf-qchips button{padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:700;border:1px dashed rgb(var(--emerald-400));cursor:pointer;background:transparent;color:rgb(var(--emerald-700))}
+html.dark .nf-qchips button{color:rgb(var(--emerald-200))}
+.nf-qchips button:hover{background:rgb(var(--emerald-600));color:#fff;border-style:solid}
+#cc-datewrap{margin:4px 0 14px;padding:12px;border-radius:16px;background:rgb(var(--emerald-50));border:1px solid rgb(var(--emerald-200))}
+html.dark #cc-datewrap{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3)}
+#cc-datewrap label{display:block;font-size:12.5px;font-weight:800;margin-bottom:6px}
+#cc-datewrap select{width:100%;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:700;border:1px solid rgb(var(--slate-300));background:#fff;color:#1e2440;outline:none}
+html.dark #cc-datewrap select{background:rgb(var(--slate-800));color:#e6e9f7;border-color:rgb(var(--slate-600))}
+
+/* ---------- 5) Həftəlik icmal ---------- */
+.wh-wk{padding:16px;border-radius:20px;background:rgb(var(--slate-50));border:1px solid rgb(var(--slate-200))}
+html.dark .wh-wk{background:rgba(255,255,255,.03);border-color:rgb(var(--slate-800))}
+.wh-wk.cur{border-color:rgb(var(--emerald-400));box-shadow:0 0 0 3px rgba(139,92,246,.12)}
+.wh-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:none;border:0;cursor:pointer;color:inherit}
+.wh-chev{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;font-size:12px;background:rgba(139,92,246,.14);color:rgb(var(--emerald-600));transition:transform .25s}
+.wh-chev.open{transform:rotate(180deg)}
+.wh-dots{display:flex;gap:3px}.wh-dot{width:8px;height:8px;border-radius:50%;background:rgb(var(--slate-300))}
+.wh-ok{background:#10b981}.wh-lo{background:#f59e0b}.wh-hi{background:#f43f5e}
+.wh-lab{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;font-size:13px;font-weight:800;opacity:.75}
+.wh-lab::after{content:"";flex:1;height:1px;background:rgb(var(--slate-200))}
+.wh-cell{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;cursor:pointer;color:inherit;min-width:0}
+.wh-cell:disabled{opacity:.4;cursor:default}
+</style>
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const lang = () => appState.lang || 'AZ';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LOC = { AZ: 'az', EN: 'en', RU: 'ru' };
+const pad = n => String(n).padStart(2, '0');
+const ds = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const CARD = 'bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm';
+const PH = '+994 50 544 92 81', PHT = '+994505449281', EM = 'huseynoverdem@gmail.com';
+
+/* =====================================================
+   A) ƏLAQƏ: droplist (telefon + e-poçt)
+   ===================================================== */
+const CD = {
+  AZ: { ph: 'Telefon', em: 'E-poçt', copied: 'Kopyalandı' },
+  EN: { ph: 'Phone', em: 'Email', copied: 'Copied' },
+  RU: { ph: 'Телефон', em: 'Почта', copied: 'Скопировано' }
+};
+function paintDD() {
+  const dd = $('ct-dd'); if (!dd) return;
+  const C = CD[lang()] || CD.AZ;
+  dd.innerHTML =
+    '<div class="ct-row"><a href="tel:' + PHT + '"><span class="ct-ic"><i class="fa-solid fa-phone"></i></span><span><small>' + C.ph + '</small><b>' + PH + '</b></span></a><span class="ct-cp" data-copy="' + PH + '" title="Copy"><i class="fa-regular fa-copy"></i></span></div>' +
+    '<div class="ct-row"><a href="mailto:' + EM + '"><span class="ct-ic"><i class="fa-solid fa-envelope"></i></span><span><small>' + C.em + '</small><b>' + EM + '</b></span></a><span class="ct-cp" data-copy="' + EM + '" title="Copy"><i class="fa-regular fa-copy"></i></span></div>';
+}
+function buildContact() {
+  const at = $('at-contact'); if (!at || $('ct-dd')) return;
+  const wrap = document.createElement('span'); wrap.className = 'ct-wrap';
+  at.parentNode.insertBefore(wrap, at); wrap.appendChild(at);
+  const dd = document.createElement('div'); dd.id = 'ct-dd'; wrap.appendChild(dd);
+  paintDD();
+  at.onclick = e => { e.stopPropagation(); dd.classList.toggle('open'); at.classList.toggle('ct-open', dd.classList.contains('open')); };
+  dd.addEventListener('click', e => {
+    const c = e.target.closest('[data-copy]'); if (!c) return;
+    try { navigator.clipboard.writeText(c.dataset.copy); } catch (x) {}
+    showToast((CD[lang()] || CD.AZ).copied, 'success');
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.ct-wrap')) { dd.classList.remove('open'); at.classList.remove('ct-open'); } });
+}
+
+/* =====================================================
+   B) HAQQINDA səhifəsi
+   ===================================================== */
+const AB = {
+  AZ: {
+    bar: 'Haqqında', close: 'Bağla', kick: 'NutriFit v1.0.2 Pro',
+    h1: 'Qidalanmanı, kalorini və məşqini <em>bir yerdə</em> idarə et',
+    p: 'NutriFit yaşına, boyuna, çəkinə və məqsədinə görə gündəlik kalori və makro hədəfini hesablayır, yeməklərini izləyir və sənə məşq planı hazırlayır. Hamısı bir hesabda, bütün cihazlarında.',
+    b1: 'Qeydiyyatdan keç', b2: 'Daxil ol',
+    stats: [['150+', 'Ərzaq, içki və məhsul bazası'], ['3', 'Dil: AZ · EN · RU'], ['1–7', 'Günlük fərdi məşq planı'], ['4', 'Həftəlik hədəf tarixçəsi']],
+    ft: 'Nələr təklif edir?', fs: 'Gündəlik həyatında lazım olan hər şey bir platformada.',
+    feats: [
+      ['fa-robot', 'AI Qida Çatbotu', 'Yeməyin şəklini göndər və ya yaz. Tərkibi, qramı, kalorisi və zülalı hesablanır, nəticəni bir toxunuşla gündəliyinə əlavə edirsən.'],
+      ['fa-calculator', 'Kalori Kalkulyatoru', 'Ərzaq, içki, çörək və məhsulları seç, miqdarı yaz. Kalori və makrolar dərhal görünür. İstəsən keçmiş günə də əlavə edə bilərsən.'],
+      ['fa-bullseye', 'BMR, TDEE və Hədəf Proqnozu', 'Metabolizmin hesablanır, kökəlmək, arıqlamaq və ya formanı qorumaq üçün gündəlik hədəf və 1–3 aylıq təxmini proqnoz verilir.'],
+      ['fa-calendar-week', 'Həftəlik Menyu', 'Hər həftə yenilənən reseptlər, gündəlik kalori hədəfinə uyğun porsiyalarla, tərkib və hazırlanma təlimatı ilə.'],
+      ['fa-dumbbell', 'Fərdi Məşq Proqramı', 'Həftəlik məşq gününə, əhvalına və məkana (zal, ev, açıq hava) görə hərəkətlər, set, təkrar və istirahət müddəti.'],
+      ['fa-fire', 'Streak və Həftəlik İcmal', 'Hər gün daxil olduqca streak artır. Son 4 həftənin hədəf icmalına baxıb hər günün yeməklərini aça bilərsən.'],
+      ['fa-file-pdf', 'PDF Hesabat', 'Göstəricilərini həkim və ya məşqçi ilə bölüşmək üçün səliqəli PDF kimi yüklə.'],
+      ['fa-users', 'Community və Sinxron', 'Digər istifadəçilərlə resept paylaş. Hesabın və məlumatların bütün cihazlarında eyni qalır.']
+    ],
+    ht: 'Necə işləyir?', hs: 'Üç sadə addım.',
+    steps: [['Qeydiyyatdan keç', 'Yaş, boy, çəki, məqsəd və həftəlik məşq gününü yaz.'], ['Hədəfini al', 'BMR, TDEE, kalori və makro hədəflərin avtomatik hesablanır.'], ['İzlə və irəlilə', 'Yeməyi əlavə et, məşq et və həftəlik icmalda irəliləyişini gör.']],
+    cr: 'Ardam Huseynov', crr: 'Yaradıcı',
+    crp: 'NutriFit sağlam həyat tərzini hamı üçün sadə, aydın və maraqlı etmək məqsədilə hazırlanıb. Təklifin və ya sualın varsa, yaz.',
+    note: 'NutriFit təxmini hesablamalar və ümumi tövsiyələr verir, həkim məsləhətini əvəz etmir.',
+    end: 'Başlamağa hazırsan?', endb: 'Pulsuz qeydiyyatdan keç'
+  },
+  EN: {
+    bar: 'About', close: 'Close', kick: 'NutriFit v1.0.2 Pro',
+    h1: 'Manage your nutrition, calories and training <em>in one place</em>',
+    p: 'NutriFit calculates your daily calorie and macro targets from your age, height, weight and goal, tracks your meals and builds a workout plan for you. All in one account, on every device.',
+    b1: 'Create account', b2: 'Sign in',
+    stats: [['150+', 'Foods, drinks and products'], ['3', 'Languages: AZ · EN · RU'], ['1–7', 'Training days per week'], ['4', 'Weeks of goal history']],
+    ft: 'What do you get?', fs: 'Everything you need day to day, on one platform.',
+    feats: [
+      ['fa-robot', 'AI Food Chatbot', 'Send a meal photo or describe it. It estimates ingredients, grams, calories and protein, and adds the result to your log in one tap.'],
+      ['fa-calculator', 'Calorie Calculator', 'Pick foods, drinks, bread and products, set the amount and see calories and macros instantly. You can also log to a past day.'],
+      ['fa-bullseye', 'BMR, TDEE & Goal Forecast', 'Your metabolism is calculated and you get a daily target for gaining, losing or maintaining, plus an approximate 1–3 month forecast.'],
+      ['fa-calendar-week', 'Weekly Menu', 'Recipes refreshed every week, with portions that match your daily calorie target, ingredients and cooking steps.'],
+      ['fa-dumbbell', 'Personal Workout Plan', 'Exercises, sets, reps and rest based on your weekly training days, your mood and your location (gym, home, outdoors).'],
+      ['fa-fire', 'Streak & Weekly Summary', 'Your streak grows with every daily visit. Review the last 4 weeks and open any day to see what you ate.'],
+      ['fa-file-pdf', 'PDF Report', 'Download a clean PDF of your stats to share with a doctor or coach.'],
+      ['fa-users', 'Community & Sync', 'Share recipes with other users. Your account and data stay the same on all your devices.']
+    ],
+    ht: 'How it works', hs: 'Three simple steps.',
+    steps: [['Sign up', 'Enter your age, height, weight, goal and weekly training days.'], ['Get your targets', 'BMR, TDEE, calorie and macro targets are calculated automatically.'], ['Track and progress', 'Log meals, train and watch your progress in the weekly summary.']],
+    cr: 'Ardam Huseynov', crr: 'Creator',
+    crp: 'NutriFit was built to make a healthy lifestyle simple, clear and fun for everyone. Got a question or idea? Get in touch.',
+    note: 'NutriFit gives estimates and general guidance. It does not replace medical advice.',
+    end: 'Ready to start?', endb: 'Create a free account'
+  },
+  RU: {
+    bar: 'О нас', close: 'Закрыть', kick: 'NutriFit v1.0.2 Pro',
+    h1: 'Управляйте питанием, калориями и тренировками <em>в одном месте</em>',
+    p: 'NutriFit считает вашу дневную норму калорий и БЖУ по возрасту, росту, весу и цели, ведёт учёт еды и составляет план тренировок. Всё в одном аккаунте и на любом устройстве.',
+    b1: 'Зарегистрироваться', b2: 'Войти',
+    stats: [['150+', 'Продуктов, напитков и блюд'], ['3', 'Языка: AZ · EN · RU'], ['1–7', 'Дней тренировок в неделю'], ['4', 'Недели истории целей']],
+    ft: 'Что внутри?', fs: 'Всё нужное на каждый день на одной платформе.',
+    feats: [
+      ['fa-robot', 'ИИ-чатбот по еде', 'Отправьте фото блюда или опишите его. Он оценит состав, граммы, калории и белок, а результат добавится в дневник одним касанием.'],
+      ['fa-calculator', 'Калькулятор калорий', 'Выбирайте продукты, напитки, хлеб, указывайте количество и сразу видите калории и БЖУ. Можно добавлять и в прошедший день.'],
+      ['fa-bullseye', 'BMR, TDEE и прогноз цели', 'Считается ваш метаболизм, даётся дневная норма для набора, похудения или поддержания и примерный прогноз на 1–3 месяца.'],
+      ['fa-calendar-week', 'Меню на неделю', 'Рецепты обновляются каждую неделю, порции подгоняются под вашу норму калорий, есть состав и шаги приготовления.'],
+      ['fa-dumbbell', 'Персональные тренировки', 'Упражнения, подходы, повторы и отдых по вашим дням тренировок, настроению и месту (зал, дом, улица).'],
+      ['fa-fire', 'Стрик и недельный итог', 'Стрик растёт с каждым днём. Смотрите последние 4 недели и открывайте любой день, чтобы увидеть, что вы ели.'],
+      ['fa-file-pdf', 'PDF-отчёт', 'Скачайте аккуратный PDF с показателями для врача или тренера.'],
+      ['fa-users', 'Сообщество и синхронизация', 'Делитесь рецептами с другими. Аккаунт и данные одинаковы на всех устройствах.']
+    ],
+    ht: 'Как это работает', hs: 'Три простых шага.',
+    steps: [['Регистрация', 'Укажите возраст, рост, вес, цель и дни тренировок.'], ['Получите цели', 'BMR, TDEE, калории и БЖУ считаются автоматически.'], ['Следите и растите', 'Добавляйте еду, тренируйтесь и смотрите прогресс в недельном итоге.']],
+    cr: 'Ardam Huseynov', crr: 'Создатель',
+    crp: 'NutriFit создан, чтобы здоровый образ жизни был простым, понятным и интересным для всех. Есть вопрос или идея? Напишите.',
+    note: 'NutriFit даёт примерные расчёты и общие рекомендации и не заменяет консультацию врача.',
+    end: 'Готовы начать?', endb: 'Создать бесплатный аккаунт'
+  }
+};
+function closeAbout() { const o = $('nf-about'); if (o) { o.remove(); document.body.style.overflow = ''; } document.removeEventListener('keydown', aboutKey); }
+function aboutKey(e) { if (e.key === 'Escape') closeAbout(); }
+function openAbout2(keepScroll) {
+  const old = $('nf-about'), top = old ? old.scrollTop : 0;
+  if (old) old.remove();
+  const A = AB[lang()] || AB.AZ, C = CD[lang()] || CD.AZ;
+  const o = document.createElement('div'); o.id = 'nf-about';
+  o.innerHTML =
+    '<div class="ab-bar"><div class="lg"><i class="fa-solid fa-seedling"></i>NutriFit</div><div style="display:flex;gap:8px;align-items:center">' +
+    '<select id="ab-lang"><option value="AZ">🇦🇿 AZ</option><option value="EN">🇬🇧 EN</option><option value="RU">🇷🇺 RU</option></select>' +
+    '<button type="button" class="ab-x" data-ab-close>✕ ' + A.close + '</button></div></div>' +
+    '<div class="ab-wrap">' +
+    '<section class="ab-hero"><span class="ab-kick">' + A.kick + '</span><h1>' + A.h1 + '</h1><p>' + A.p + '</p>' +
+    '<div class="ab-cta"><button type="button" class="p" data-ab-go="signup">' + A.b1 + '</button><button type="button" class="g" data-ab-go="login">' + A.b2 + '</button></div></section>' +
+    '<div class="ab-stats">' + A.stats.map(s => '<div class="ab-stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>').join('') + '</div>' +
+    '<div class="ab-h"><h2>' + A.ft + '</h2><p>' + A.fs + '</p></div>' +
+    '<div class="ab-grid">' + A.feats.map((f, i) => '<div class="ab-card" style="animation-delay:' + (i * 0.06).toFixed(2) + 's"><i class="fa-solid ' + f[0] + '"></i><h3>' + f[1] + '</h3><p>' + f[2] + '</p></div>').join('') + '</div>' +
+    '<div class="ab-h"><h2>' + A.ht + '</h2><p>' + A.hs + '</p></div>' +
+    '<div class="ab-steps">' + A.steps.map(s => '<div class="ab-step"><h3>' + s[0] + '</h3><p>' + s[1] + '</p></div>').join('') + '</div>' +
+    '<section class="ab-creator"><div class="ab-av">A</div><div><span style="font-size:12.5px;font-weight:800;opacity:.6;text-transform:uppercase;letter-spacing:.06em">' + A.crr + '</span><h3>' + A.cr + '</h3><p>' + A.crp + '</p>' +
+    '<div class="ab-contact"><a href="tel:' + PHT + '"><i class="fa-solid fa-phone"></i>' + PH + '</a><a href="mailto:' + EM + '"><i class="fa-solid fa-envelope"></i>' + EM + '</a></div></div></section>' +
+    '<div class="ab-end"><h2>' + A.end + '</h2><button type="button" data-ab-go="signup">' + A.endb + '</button></div>' +
+    '<p class="ab-note">' + A.note + '</p></div>';
+  o.addEventListener('click', e => {
+    if (e.target.closest('[data-ab-close]')) return closeAbout();
+    const g = e.target.closest('[data-ab-go]');
+    if (g) { closeAbout(); if (typeof switchAuthTab === 'function') switchAuthTab(g.dataset.abGo); }
+  });
+  document.body.appendChild(o);
+  document.body.style.overflow = 'hidden';
+  const sel = $('ab-lang'); sel.value = lang(); sel.onchange = () => setLanguage(sel.value);
+  document.removeEventListener('keydown', aboutKey); document.addEventListener('keydown', aboutKey);
+  if (keepScroll) o.scrollTop = top;
+}
+
+/* =====================================================
+   C) 100+ yeni ərzaq / içki / məhsul (yalnız axtarışda görünür)
+   ===================================================== */
+const RAW = `
+o|Espresso kofe|Espresso coffee|Эспрессо кофе|2|0.1|0.3|0.2
+o|Amerikano kofe|Americano coffee|Американо кофе|1|0.1|0|0
+o|Qara kofe / qəhvə şəkərsiz|Black coffee no sugar|Чёрный кофе без сахара|1|0.1|0|0
+o|Türk kofesi / qəhvəsi|Turkish coffee|Турецкий кофе|2|0.1|0.3|0.1
+o|Latte kofe|Latte coffee|Латте кофе|45|2.5|3.8|2.3
+o|Kapuçino kofe|Cappuccino coffee|Капучино кофе|40|2.2|3.2|2
+o|Flat white kofe|Flat white coffee|Флэт уайт кофе|50|2.8|4|2.6
+o|Mokka kofe|Mocha coffee|Мокко кофе|80|2.6|10|3
+o|Karamel makiato kofe|Caramel macchiato coffee|Карамельный макиато кофе|70|2.4|10|2.4
+o|Buzlu latte kofe|Iced latte coffee|Айс латте кофе|35|1.9|3|1.6
+o|Frappe kofe|Frappe coffee|Фраппе кофе|60|1.5|10|1.5
+o|Vanil latte kofe|Vanilla latte coffee|Ванильный латте кофе|65|2.3|9|2.2
+o|Nescafe 3 in 1 kofe|Instant coffee 3 in 1|Нескафе 3 в 1 кофе|53|0.6|9|1.5
+o|Nescafe şəkərsiz kofe|Instant coffee black|Растворимый кофе без сахара|2|0.2|0.3|0
+o|Süd ilə kofe|Coffee with milk|Кофе с молоком|30|1.6|2.6|1.3
+o|Kakao içkisi südlü|Cocoa drink with milk|Какао с молоком|68|3.3|9|2.2
+o|İsti şokolad|Hot chocolate|Горячий шоколад|77|3.2|11.6|2.3
+o|Qara çay şəkərsiz|Black tea no sugar|Чёрный чай без сахара|1|0|0.2|0
+o|Yaşıl çay|Green tea|Зелёный чай|1|0|0.2|0
+o|Şəkərli çay 2 qənd|Black tea with 2 sugar cubes|Чай с 2 кусочками сахара|18|0|4.6|0
+o|Limonlu çay|Tea with lemon|Чай с лимоном|3|0|0.8|0
+o|Südlü çay|Milk tea|Чай с молоком|22|0.9|2.8|0.9
+o|Bitki çayı|Herbal tea|Травяной чай|1|0|0.2|0
+o|Nanəli çay|Mint tea|Мятный чай|1|0|0.2|0
+o|Meyvə çayı|Fruit tea|Фруктовый чай|3|0|0.7|0
+o|Hibiskus / qırmızı çay|Hibiscus tea|Каркаде чай|2|0|0.5|0
+o|Zəncəfilli çay|Ginger tea|Имбирный чай|2|0|0.5|0
+o|Matça latte çay|Matcha latte tea|Матча латте чай|52|2|6.5|2
+o|Masala çay|Masala chai tea|Масала чай|55|1.8|8|1.8
+o|Buzlu çay şirin|Sweet iced tea|Холодный чай сладкий|30|0|7.5|0
+o|Buzlu çay şəkərsiz|Unsweetened iced tea|Холодный чай без сахара|1|0|0.2|0
+o|Kombuça|Kombucha|Комбуча|13|0|3|0
+o|Ayran|Ayran|Айран|35|1.8|2.6|1.7
+o|Kefir içki|Kefir drink|Кефир напиток|52|3.3|4.1|2.5
+o|Coca-Cola kola|Coca-Cola cola|Кока-Кола|42|0|10.6|0
+o|Pepsi kola|Pepsi cola|Пепси кола|41|0|10.9|0
+o|Fanta|Fanta|Фанта|44|0|11|0
+o|Sprite|Sprite|Спрайт|38|0|9.4|0
+o|7UP|7UP|7UP|38|0|9.7|0
+o|Schweppes tonik|Schweppes tonic|Швепс тоник|34|0|8.4|0
+o|Dr Pepper|Dr Pepper|Dr Pepper|41|0|10.4|0
+o|Mountain Dew|Mountain Dew|Mountain Dew|48|0|12.5|0
+o|Limonad|Lemonade|Лимонад|40|0|10|0
+o|Qazlı su|Sparkling water|Газированная вода|0|0|0|0
+o|Mineral su|Mineral water|Минеральная вода|0|0|0|0
+o|Adi su|Plain water|Обычная вода|0|0|0|0
+o|Kvas|Kvass|Квас|27|0.2|5.6|0
+o|Tarxun limonadı|Tarragon soda|Тархун лимонад|40|0|10|0
+o|Armudu limonadı|Pear soda|Лимонад Груша|40|0|10|0
+o|Ginger ale zəncəfil|Ginger ale|Имбирный эль|34|0|8.8|0
+o|Coca-Cola Zero kola|Coca-Cola Zero|Кока-Кола Zero|0.3|0|0|0
+o|Diet Coke Zero şəkər|Diet Coke|Диет Кола|0.3|0|0|0
+o|Pepsi Max Zero kola|Pepsi Max Zero|Пепси Макс Zero|0.3|0|0|0
+o|Fanta Zero|Fanta Zero|Фанта Zero|1|0|0.2|0
+o|Sprite Zero|Sprite Zero|Спрайт Zero|0.3|0|0|0
+o|7UP Zero|7UP Zero|7UP Zero|0.3|0|0|0
+o|Schweppes Zero tonik|Schweppes Zero tonic|Швепс Zero тоник|0.5|0|0.1|0
+o|Zero enerji içkisi|Zero energy drink|Энергетик Zero|3|0|0.5|0
+o|Zero buzlu çay|Zero iced tea|Холодный чай Zero|1|0|0.2|0
+o|Şəkərsiz limonad Zero|Sugar-free lemonade Zero|Лимонад без сахара Zero|3|0|0.6|0
+o|Red Bull enerji içkisi|Red Bull energy drink|Ред Булл энергетик|45|0.4|11|0
+o|Monster Energy|Monster Energy|Monster Energy|47|0|11.5|0
+o|Burn enerji içkisi|Burn energy drink|Burn энергетик|46|0|11.2|0
+o|Gatorade izotonik|Gatorade isotonic|Gatorade изотоник|26|0|6.4|0
+o|Powerade izotonik|Powerade isotonic|Powerade изотоник|26|0|6.5|0
+v|Alma şirəsi|Apple juice|Яблочный сок|46|0.1|11.3|0.1
+v|Portağal şirəsi|Orange juice|Апельсиновый сок|45|0.7|10.4|0.2
+v|Nar şirəsi|Pomegranate juice|Гранатовый сок|54|0.2|13|0.3
+v|Üzüm şirəsi|Grape juice|Виноградный сок|60|0.4|14.8|0.1
+v|Şaftalı şirəsi|Peach juice|Персиковый сок|48|0.5|11.5|0.1
+v|Multivitamin şirəsi|Multivitamin juice|Мультифруктовый сок|48|0.3|11.5|0.1
+v|Ananas şirəsi|Pineapple juice|Ананасовый сок|50|0.4|12.5|0.1
+v|Pomidor şirəsi|Tomato juice|Томатный сок|17|0.8|3.5|0.1
+v|Gilas / albalı şirəsi|Cherry juice|Вишнёвый сок|54|0.4|13|0.1
+v|Yerkökü şirəsi|Carrot juice|Морковный сок|40|0.9|9.3|0.2
+v|Limon şirəsi|Lemon juice|Лимонный сок|22|0.4|6.9|0.2
+v|Meyvə smuzisi|Fruit smoothie|Фруктовый смузи|55|0.8|13|0.3
+v|Banan smuzisi südlü|Banana milk smoothie|Банановый смузи с молоком|70|2.2|13|1.5
+v|Kompot|Fruit compote|Компот|40|0.2|10|0
+v|Şərbət|Sherbet drink|Шербет напиток|50|0|12.5|0
+v|Kokos suyu|Coconut water|Кокосовая вода|19|0.7|3.7|0.2
+o|Süd 3.2%|Whole milk 3.2%|Молоко 3.2%|60|3.2|4.7|3.3
+o|Yağsız süd 0.5%|Skim milk 0.5%|Обезжиренное молоко 0.5%|34|3.4|4.9|0.1
+o|Badam südü|Almond milk|Миндальное молоко|15|0.6|0.3|1.2
+o|Soya südü|Soy milk|Соевое молоко|33|2.9|1.7|1.8
+o|Yulaf südü|Oat milk|Овсяное молоко|45|1|6.5|1.5
+o|Kokos südü içki|Coconut milk drink|Кокосовое молоко напиток|20|0.2|2|1.5
+o|Şokoladlı süd|Chocolate milk|Шоколадное молоко|70|3.4|10|2
+o|Protein kokteyli hazır|Ready protein shake|Протеиновый коктейль готовый|55|8|3.5|1.2
+g|Ağ çörək|White bread|Белый хлеб|265|9|49|3.2
+g|Təndir çörəyi|Tandoor bread|Тандырный хлеб|250|8|51|1
+g|Lavaş|Lavash|Лаваш|275|9|57|1.2
+g|Çovdar çörəyi|Rye bread|Ржаной хлеб|259|8.5|48|3.3
+g|Tam taxıl çörəyi|Whole grain bread|Цельнозерновой хлеб|247|13|41|3.4
+g|Baget|Baguette|Багет|270|9.5|56|1.5
+g|Tost çörəyi|Toast bread|Тостовый хлеб|266|8.9|49|3.5
+g|Kəpəkli çörək|Bran bread|Хлеб с отрубями|230|10|40|2.5
+g|Pita|Pita bread|Пита|275|9|55|1.2
+g|Tortilya|Tortilla|Тортилья|300|8|50|7
+g|Burger bulkası|Burger bun|Булочка для бургера|280|9|50|4
+g|Kruasan|Croissant|Круассан|406|8|46|21
+g|Yuxa xəmiri|Phyllo dough|Тесто юфка|300|8|60|2
+g|Xırtıldayan çörək dilimi|Crispbread|Хлебцы|330|10|65|2
+g|Bulka|Sweet bun|Булочка сдобная|295|8|52|6
+g|Naan çörəyi|Naan bread|Лепёшка нан|290|9|50|6
+g|Qraker|Crackers|Крекеры|420|8.5|68|12
+m|Ağ pendir / brinza|White brined cheese|Брынза|260|15|1.5|21
+m|Mozzarella pendiri|Mozzarella cheese|Моцарелла|280|22|2.2|22
+m|Çedar pendiri|Cheddar cheese|Сыр чеддер|403|25|1.3|33
+m|Yunan qatığı|Greek yogurt|Греческий йогурт|59|10|3.6|0.4
+m|Skyr|Skyr|Скир|63|11|4|0.2
+m|Xama / qaymaq 20%|Sour cream 20%|Сметана 20%|206|2.8|3.2|20
+m|Humus|Hummus|Хумус|166|8|14|10
+m|Tofu|Tofu|Тофу|76|8|1.9|4.8
+f|Kərə yağı|Butter|Сливочное масло|717|0.9|0.1|81
+f|Çiya toxumu|Chia seeds|Семена чиа|486|17|42|31
+f|Kətan toxumu|Flax seeds|Семена льна|534|18|29|42
+f|Tünd şokolad 70%|Dark chocolate 70%|Тёмный шоколад 70%|598|7.8|46|43
+g|Qaynadılmış lobya|Boiled beans|Варёная фасоль|127|8.7|23|0.5
+g|Qaynadılmış noxud|Boiled chickpeas|Варёный нут|164|9|27|2.6
+v|Xurma|Dates|Финики|282|2.5|75|0.4
+v|Quru ərik|Dried apricots|Курага|241|3.4|63|0.5
+v|Kişmiş|Raisins|Изюм|299|3.1|79|0.5
+v|Qaynadılmış qarğıdalı|Boiled corn|Варёная кукуруза|96|3.4|21|1.5
+`;
+const CATMAP = { o: 'other', g: 'grain', m: 'meat', v: 'veggie', f: 'fats' };
+if (!ingredientsDatabase.some(i => i.hid)) {
+  RAW.trim().split('\n').forEach((ln, idx) => {
+    const p = ln.split('|'); if (p.length < 8) return;
+    ingredientsDatabase.push({ id: 'n' + (idx + 1), cat: CATMAP[p[0]] || 'other', name: { AZ: p[1], EN: p[2], RU: p[3] }, cal: +p[4], prot: +p[5], carb: +p[6], fat: +p[7], hid: true });
+  });
+  // gizli məhsullar yalnız axtarışa nəsə yazılanda görünsün
+  const _filter = Array.prototype.filter;
+  ingredientsDatabase.filter = function (fn, thisArg) {
+    const q = (($('cc-q') || {}).value || '').trim();
+    return _filter.call(this, function (i, idx, arr) { return fn.call(thisArg, i, idx, arr) && (!i.hid || q.length > 0); });
+  };
+}
+const HT = {
+  AZ: { t: '💡 Kofe, çay, soda, zero içkilər, şirələr, çörək, lavaş və s. 110+ əlavə məhsul var. Axtarışa yaz:', c: [['☕', 'Kofe', 'kofe'], ['🍵', 'Çay', 'çay'], ['🥤', 'Kola', 'kola'], ['🥤', 'Zero', 'zero'], ['⚡', 'Enerji', 'enerji'], ['🧃', 'Şirə', 'şirə'], ['🥛', 'Süd', 'süd'], ['🍞', 'Çörək', 'çörə'], ['🫓', 'Lavaş', 'lavaş'], ['🧀', 'Pendir', 'pendir']] },
+  EN: { t: '💡 Coffee, tea, soda, zero drinks, juices, bread, lavash and more: 110+ extra products. Type to search:', c: [['☕', 'Coffee', 'coffee'], ['🍵', 'Tea', 'tea'], ['🥤', 'Cola', 'cola'], ['🥤', 'Zero', 'zero'], ['⚡', 'Energy', 'energy'], ['🧃', 'Juice', 'juice'], ['🥛', 'Milk', 'milk'], ['🍞', 'Bread', 'bread'], ['🫓', 'Lavash', 'lavash'], ['🧀', 'Cheese', 'cheese']] },
+  RU: { t: '💡 Кофе, чай, газировка, Zero-напитки, соки, хлеб, лаваш и другое: 110+ доп. продуктов. Введите в поиск:', c: [['☕', 'Кофе', 'кофе'], ['🍵', 'Чай', 'чай'], ['🥤', 'Кола', 'кола'], ['🥤', 'Zero', 'zero'], ['⚡', 'Энергетик', 'энергетик'], ['🧃', 'Сок', 'сок'], ['🥛', 'Молоко', 'молоко'], ['🍞', 'Хлеб', 'хлеб'], ['🫓', 'Лаваш', 'лаваш'], ['🧀', 'Сыр', 'сыр']] }
+};
+function buildHint() {
+  const root = $('calc-root'); if (!root) return;
+  const sw = root.querySelector('.nf-search'); if (!sw) return;
+  let h = $('cc-hintbox');
+  if (!h) {
+    h = document.createElement('div'); h.id = 'cc-hintbox'; sw.insertAdjacentElement('afterend', h);
+    h.addEventListener('click', e => {
+      const b = e.target.closest('[data-q]'); if (!b) return;
+      const i = $('cc-q'); i.value = b.dataset.q; i.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
+  const H = HT[lang()] || HT.AZ;
+  h.innerHTML = '<p class="nf-hint">' + H.t + '</p><div class="nf-qchips">' + H.c.map(c => '<button type="button" data-q="' + esc(c[2]) + '">' + c[0] + ' ' + c[1] + '</button>').join('') + '</div>';
+}
+
+/* =====================================================
+   D) KEÇMİŞ GÜNƏ YEMƏK ƏLAVƏ ETMƏ (kalkulyator + menyu)
+   ===================================================== */
+const DT = {
+  AZ: { lab: 'Hansı günə əlavə olunsun?', today: 'Bu gün', yest: 'Dünən', added: d => d + ' tarixinə əlavə edildi', legacy: 'Əvvəlki qeydlər', addTo: d => d + ' tarixinə əlavə et' },
+  EN: { lab: 'Which day should it be added to?', today: 'Today', yest: 'Yesterday', added: d => 'Added to ' + d, legacy: 'Earlier entries', addTo: d => 'Add to ' + d },
+  RU: { lab: 'В какой день добавить?', today: 'Сегодня', yest: 'Вчера', added: d => 'Добавлено на ' + d, legacy: 'Прежние записи', addTo: d => 'Добавить на ' + d }
+};
+const dfmt = d => d.toLocaleDateString(LOC[lang()] || 'az', { weekday: 'short', day: 'numeric', month: 'short' });
+function dateList() {
+  const cut = monday(new Date()); cut.setDate(cut.getDate() - 21);
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const out = [];
+  for (let d = new Date(now); d >= cut; d.setDate(d.getDate() - 1)) out.push(new Date(d));
+  return out;
+}
+function buildDateSel() {
+  const aside = document.querySelector('#calc-root aside'); if (!aside) return;
+  let w = $('cc-datewrap');
+  if (!w) { w = document.createElement('div'); w.id = 'cc-datewrap'; const row = aside.querySelector('.nf-row'); aside.insertBefore(w, row); }
+  const T = DT[lang()] || DT.AZ, prev = ($('cc-date') || {}).value, today = getTodayDateStr();
+  const opts = dateList().map((d, i) => '<option value="' + ds(d) + '">' + (i === 0 ? T.today + ' · ' : i === 1 ? T.yest + ' · ' : '') + cap(dfmt(d)) + '</option>').join('');
+  w.innerHTML = '<label for="cc-date">📅 ' + T.lab + '</label><select id="cc-date">' + opts + '</select>';
+  const s = $('cc-date'); s.value = prev && [...s.options].some(o => o.value === prev) ? prev : today;
+}
+function menuDate() {
+  const b = document.querySelector('#tab-menu .nf-days button.on'); if (!b || b.dataset.md == null) return null;
+  const m = monday(new Date()); m.setDate(m.getDate() + (+b.dataset.md)); return ds(m);
+}
+// klik anında hədəf tarixi qeyd et (yalnız kalkulyator və menyu düymələri üçün)
+document.addEventListener('click', e => {
+  let d = null;
+  if (e.target.closest('#cc-add')) d = ($('cc-date') || {}).value;
+  else if (e.target.closest('#tab-menu [data-ma]')) d = menuDate();
+  if (d && d < getTodayDateStr()) { window.__nfDate = d; setTimeout(() => { window.__nfDate = null; }, 0); }
+}, true);
+
+let selDay = null; const openW = {};
+function addPast(date, title, cal, prot, carb, fat) {
+  const u = appState.currentUser; if (!u) return;
+  const T = DT[lang()] || DT.AZ, r = Math.round;
+  const logs = getUserLogs(); const h = logs.weekHistory = logs.weekHistory || {};
+  const e = h[date] = h[date] || { cal: 0, prot: 0, carb: 0, fat: 0, target: u.targets.cal, meals: [] };
+  if (!Array.isArray(e.meals)) {
+    e.meals = [];
+    if ((e.cal || 0) > 0) e.meals.push({ title: T.legacy, cal: r(e.cal || 0), prot: r(e.prot || 0), carb: r(e.carb || 0), fat: r(e.fat || 0), time: '—' });
+  }
+  e.cal = r((e.cal || 0) + cal); e.prot = r((e.prot || 0) + prot); e.carb = r((e.carb || 0) + carb); e.fat = r((e.fat || 0) + fat);
+  e.target = e.target || u.targets.cal;
+  e.meals.unshift({ title, cal: r(cal), prot: r(prot), carb: r(carb), fat: r(fat), time: '—' });
+  saveLogsToStorage(logs);
+  selDay = date;
+  showToast(T.added(cap(dfmt(new Date(date + 'T00:00:00')))), 'success');
+  switchTab('dashboard');
+  renderWeeklyHistory();
+  setTimeout(() => { const c = $('weekly-history-card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+}
+const _am = addMealToDailyLog;
+addMealToDailyLog = function (title, cal, prot, carb, fat) {
+  const d = window.__nfDate;
+  if (d && d < getTodayDateStr()) { window.__nfDate = null; return addPast(d, title, cal, prot, carb, fat); }
+  return _am.apply(this, arguments);
+};
+// menyuda keçmiş gün seçiləndə düymə mətni dəyişsin
+(function () {
+  const mt = $('tab-menu'); if (!mt) return;
+  new MutationObserver(() => {
+    const d = menuDate(); if (!d || d >= getTodayDateStr()) return;
+    const T = DT[lang()] || DT.AZ, txt = T.addTo(cap(dfmt(new Date(d + 'T00:00:00'))));
+    mt.querySelectorAll('[data-ma]').forEach(b => {
+      if (b.dataset.nfd === d) return;
+      b.dataset.nfd = d; b.innerHTML = '<i class="fa-solid fa-plus"></i> ' + txt;
+    });
+  }).observe(mt, { childList: true, subtree: true });
+})();
+
+/* =====================================================
+   E) HƏFTƏLİK İCMAL: cari həftə + açılıb-bağlanan əvvəlki həftələr
+   ===================================================== */
+const WH = {
+  AZ: { title: 'Həftəlik Hədəf İcmalı', desc: 'Bu həftə göstərilir. Əvvəlki həftələri açmaq üçün sətirlərə toxun. Günə toxunanda yeməklər görünür.', now: 'Bu həftə', ago: n => n + ' həftə əvvəl', avg: 'Orta', hit: 'gün hədəfdə', days: ['B.e', 'Ç.a', 'Çər', 'C.a', 'Cüm', 'Şən', 'Baz'], none: 'Bu gün üçün qeyd yoxdur.', old: 'Bu günün yalnız ümumi kalorisi saxlanılıb (yemək detalları yeni qeydlərdən başlayır).', kcal: 'kkal', p: 'Zülal', c: 'Karb', f: 'Yağ', tot: 'Cəmi', add: 'Bu günə yemək əlavə et', prev: 'Əvvəlki həftələr' },
+  EN: { title: 'Weekly Goal Summary', desc: 'This week is shown. Tap the rows to open earlier weeks. Tap a day to see what you ate.', now: 'This week', ago: n => n + ' wk ago', avg: 'Avg', hit: 'days on target', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], none: 'No entries for this day.', old: 'Only total calories were saved for this day (meal details start from new entries).', kcal: 'kcal', p: 'Protein', c: 'Carbs', f: 'Fat', tot: 'Total', add: 'Add food to this day', prev: 'Earlier weeks' },
+  RU: { title: 'Недельный Итог', desc: 'Показана текущая неделя. Нажмите на строки, чтобы открыть прошлые недели. Нажмите на день, чтобы увидеть еду.', now: 'Эта неделя', ago: n => n + ' нед. назад', avg: 'Ср.', hit: 'дн. в норме', days: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], none: 'Нет записей за этот день.', old: 'Сохранены только общие калории (детали блюд — с новых записей).', kcal: 'ккал', p: 'Белок', c: 'Углев.', f: 'Жиры', tot: 'Итого', add: 'Добавить еду на этот день', prev: 'Прошлые недели' }
+};
+function goCalc(date) {
+  switchTab('fridge'); buildDateSel();
+  const s = $('cc-date'); if (s && [...s.options].some(o => o.value === date)) s.value = date;
+  const m = document.querySelector('main'); if (m) m.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.renderWeeklyHistory = function () {
+  const u = appState.currentUser, tab = $('tab-dashboard');
+  if (!u || !u.targets || !tab) return;
+  let card = $('weekly-history-card');
+  if (!card) { card = document.createElement('div'); card.id = 'weekly-history-card'; card.className = CARD; tab.appendChild(card); }
+  card.onclick = e => {
+    const w = e.target.closest('[data-wk]'), d = e.target.closest('[data-day]'), a = e.target.closest('[data-addday]');
+    if (w) { openW[w.dataset.wk] = !openW[w.dataset.wk]; renderWeeklyHistory(); }
+    else if (a) goCalc(a.dataset.addday);
+    else if (d && !d.disabled) { selDay = selDay === d.dataset.day ? null : d.dataset.day; renderWeeklyHistory(); }
+  };
+  const L = WH[lang()] || WH.AZ, loc = LOC[lang()] || 'az';
+  const logs = getUserLogs(), today = getTodayDateStr(), hist = logs.weekHistory || {};
+  const mon0 = monday(new Date());
+  const dayData = k => {
+    if (k === today) return { cal: logs.cal, prot: logs.prot, carb: logs.carb, fat: logs.fat, target: u.targets.cal, meals: (logs.history || []).slice().reverse(), detail: true };
+    const e = hist[k]; if (!e) return null;
+    return { cal: e.cal || 0, prot: e.prot, carb: e.carb, fat: e.fat, target: e.target || u.targets.cal, meals: (e.meals || []).slice().reverse(), detail: !!e.meals };
+  };
+  const fmtD = d => d.toLocaleDateString(loc, { day: 'numeric', month: 'short' });
+  const selWeek = selDay ? Math.round((mon0 - monday(new Date(selDay + 'T00:00:00'))) / 604800000) : -1;
+  let html = '';
+  for (let w = 0; w < 4; w++) {
+    const start = new Date(mon0); start.setDate(start.getDate() - 7 * w);
+    const end = new Date(start); end.setDate(end.getDate() + 6);
+    let sum = 0, n = 0, hits = 0, cells = '', dots = '';
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      const k = ds(d), e = dayData(k), future = k > today;
+      let pct = 0, color = 'bg-slate-300', dc = '';
+      if (e && e.target > 0 && !future) {
+        pct = Math.round(e.cal / e.target * 100);
+        const ok = pct >= 90 && (u.goal === 'gain' || pct <= 110);
+        color = ok ? 'bg-emerald-500' : (pct < 90 ? 'bg-amber-500' : 'bg-rose-500');
+        dc = ok ? 'wh-ok' : (pct < 90 ? 'wh-lo' : 'wh-hi');
+        if (pct > 0) { sum += pct; n++; if (ok) hits++; } else dc = '';
+      }
+      dots += '<span class="wh-dot ' + dc + '"></span>';
+      cells += '<button type="button" class="wh-cell" data-day="' + k + '"' + (future ? ' disabled' : '') + '>' +
+        '<div class="w-full h-16 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-end overflow-hidden' + (k === today ? ' ring-2 ring-emerald-500' : '') + (k === selDay ? ' ring-2 ring-teal-500' : '') + '">' +
+        (pct ? '<div class="w-full rounded-lg ' + color + '" style="height:' + Math.min(pct, 100) + '%"></div>' : '') + '</div>' +
+        '<span class="text-[11px] font-bold ' + (k === selDay ? 'text-teal-500' : 'text-slate-500') + '">' + L.days[i] + '</span>' +
+        '<span class="text-[11px] ' + (pct ? 'font-semibold text-slate-700 dark:text-slate-300' : 'text-slate-400') + '">' + (pct ? pct + '%' : '–') + '</span></button>';
+    }
+    const stats = '<span class="text-emerald-600 dark:text-emerald-400 font-bold">' + hits + '/7 ' + L.hit + '</span> <span class="text-slate-400">·</span> <span class="text-slate-500 font-semibold">' + L.avg + ': ' + (n ? Math.round(sum / n) : 0) + '%</span>';
+    const range = '<span class="text-xs text-slate-400">' + fmtD(start) + ' – ' + fmtD(end) + '</span>';
+    const open = w === 0 || openW[w] || selWeek === w;
+    let panel = '';
+    if (selWeek === w && selDay) {
+      const e = dayData(selDay), dt = new Date(selDay + 'T00:00:00');
+      const head = cap(dt.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }));
+      let body;
+      if (!e || (!e.cal && !(e.meals || []).length)) body = '<p class="text-xs text-slate-400 italic">' + L.none + '</p>';
+      else {
+        const macro = e.prot != null ? '<p class="text-xs text-slate-500 mb-2">' + L.p + ' ' + e.prot + 'g · ' + L.c + ' ' + e.carb + 'g · ' + L.f + ' ' + e.fat + 'g</p>' : '';
+        const list = e.detail && e.meals.length ? e.meals.map(m =>
+          '<div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">' +
+          '<div class="min-w-0"><strong class="block text-xs text-slate-800 dark:text-slate-100 break-words">' + esc(m.title) + '</strong>' +
+          '<span class="text-[11px] text-slate-400">' + esc(m.time || '') + ' · ' + L.p + ' ' + m.prot + 'g · ' + L.c + ' ' + m.carb + 'g · ' + L.f + ' ' + m.fat + 'g</span></div>' +
+          '<span class="text-xs font-extrabold text-emerald-600 whitespace-nowrap">' + m.cal + ' ' + L.kcal + '</span></div>').join('')
+          : '<p class="text-xs text-slate-400 italic">' + L.old + '</p>';
+        body = '<div class="flex justify-between text-sm font-bold mb-1"><span>' + L.tot + '</span><span class="text-emerald-600">' + e.cal + ' / ' + e.target + ' ' + L.kcal + '</span></div>' + macro + '<div class="space-y-2">' + list + '</div>';
+      }
+      panel = '<div class="mt-4 p-4 rounded-2xl border border-teal-300/60 dark:border-teal-700/50 bg-teal-50/40 dark:bg-teal-900/10"><h4 class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-2">' + esc(head) + '</h4>' + body +
+        '<button type="button" data-addday="' + selDay + '" class="mt-3 w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white"><i class="fa-solid fa-plus mr-1"></i>' + L.add + '</button></div>';
+    }
+    if (w === 0) {
+      html += '<div class="wh-wk cur"><div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><span class="text-sm font-extrabold text-slate-800 dark:text-slate-100">' + L.now + '</span> ' + range + '</div><div class="text-xs">' + stats + '</div></div>' +
+        '<div class="flex gap-1.5">' + cells + '</div>' + panel + '</div><div class="wh-lab"><i class="fa-solid fa-clock-rotate-left"></i>' + L.prev + '</div>';
+    } else {
+      html += '<div class="wh-wk"><button type="button" class="wh-btn" data-wk="' + w + '"><div class="min-w-0"><span class="text-sm font-bold text-slate-800 dark:text-slate-100">' + L.ago(w) + '</span> ' + range + '</div>' +
+        '<div class="flex items-center gap-3"><div class="text-xs hidden sm:block">' + stats + '</div>' + (open ? '' : '<div class="wh-dots">' + dots + '</div>') + '<span class="wh-chev' + (open ? ' open' : '') + '"><i class="fa-solid fa-chevron-down"></i></span></div></button>' +
+        (open ? '<div class="text-xs mt-2 sm:hidden">' + stats + '</div><div class="flex gap-1.5 mt-3">' + cells + '</div>' + panel : '') + '</div>';
+    }
+  }
+  card.innerHTML = '<h3 class="text-base font-bold text-slate-700 dark:text-slate-300">' + L.title + '</h3><p class="text-xs text-slate-400 mb-4">' + L.desc + '</p><div class="space-y-3">' + html + '</div>';
+};
+
+/* =====================================================
+   Qoşulmalar
+   ===================================================== */
+const _st = switchTab;
+switchTab = function (id) {
+  _st(id);
+  if (id === 'fridge') { try { buildDateSel(); buildHint(); } catch (e) {} }
+};
+const _sl = setLanguage;
+setLanguage = function (l) {
+  _sl(l);
+  try { paintDD(); buildDateSel(); buildHint(); renderWeeklyHistory(); if ($('nf-about')) openAbout2(true); } catch (e) { console.warn(e); }
+};
+const _lo = handleLogout;
+handleLogout = function () { selDay = null; _lo(); };
+
+buildContact();
+const ab = $('at-about'); if (ab) ab.onclick = () => openAbout2(false);
+try { buildDateSel(); buildHint(); if (appState.currentUser) renderWeeklyHistory(); } catch (e) { console.warn(e); }
+})();
+</script>
 
 </body>
 </html>
